@@ -1,0 +1,126 @@
+{
+  "pdfPath": "sources/01_Manual_Visual_Vistoria_de_Bolso_v2.pdf",
+  "brandTag": "Vistoria de Bolso • 28 verificações",
+  "cards": [
+    {
+      "slot": 1,
+      "badge": "Verificação 04",
+      "section": "Volta pelo carro",
+      "title": "Pintura, peça por peça",
+      "pdfPage": 7,
+      "cropBox": null,
+      "orientacao": "Em local claro, olhe capô, teto, portas, para-lamas e traseira. Mude de posição para perceber diferenças de cor, acabamento e textura. Repita nos dois lados.",
+      "observacao": "Anote onde a pintura chamou atenção; compare no próprio carro, sob iluminação parecida.",
+      "registro": "Em qual peça apareceu diferença? O que foi informado sobre ela?",
+      "atencao": "Repintura não comprova colisão grave. Peça o histórico daquela região; não tente classificar dano estrutural."
+    },
+    {
+      "slot": 2,
+      "badge": "Verificação 05",
+      "section": "Volta pelo carro",
+      "title": "Folgas do capô e das peças dianteiras",
+      "pdfPage": 8,
+      "cropBox": null,
+      "orientacao": "Com o carro parado e o capô fechado, observe o espaço junto aos para-lamas e faróis. Compare o começo e o fim de cada fresta e depois o outro lado.",
+      "observacao": "Uma diferença visível merece anotação e pergunta sobre ajuste ou reparo.",
+      "registro": "Qual fresta parece diferente e o vendedor explica por quê?",
+      "atencao": "Não use a foto de outro modelo como medida. Não abra ou force o capô para procurar longarinas."
+    },
+    {
+      "slot": 3,
+      "badge": "Verificação 08",
+      "section": "Volta pelo carro",
+      "title": "Faróis e lanternas funcionam?",
+      "pdfPage": 11,
+      "cropBox": null,
+      "orientacao": "Peça ao responsável que demonstre os comandos de iluminação. Observe se os conjuntos acendem e se há lente quebrada, embaçamento ou aspecto diferente entre os lados.",
+      "observacao": "Registre qual luz foi demonstrada e qual não foi conferida. Se precisar, observe de fora com o carro parado.",
+      "registro": "Qual conjunto apresentou falha ou não foi testado?",
+      "atencao": "Etiqueta ou data de peça não garante originalidade nem ausência de acidente. Confira a iluminação pelo funcionamento demonstrado."
+    },
+    {
+      "slot": 4,
+      "badge": "Verificação 11",
+      "section": "Volta pelo carro",
+      "title": "Pneus: aparência e desgaste visível",
+      "pdfPage": 14,
+      "cropBox": null,
+      "orientacao": "Olhe as partes acessíveis dos quatro pneus: sulcos, diferenças de desgaste, cortes, trincas ou bolhas aparentes. Peça ajuda para localizar o indicador de desgaste, o TWI.",
+      "observacao": "Na região observada, banda no nível do indicador exige atenção imediata. Anote qual pneu é: dianteiro/traseiro, esquerdo/direito.",
+      "registro": "Em qual pneu você viu a diferença ou não conseguiu conferir?",
+      "atencao": "Não estime quantos quilômetros o pneu ainda roda. Parte não visível permanece não verificada. Não faça o passeio se houver condição insegura."
+    },
+    {
+      "slot": 5,
+      "badge": "Verificação 12",
+      "section": "Volta pelo carro",
+      "title": "Data dos pneus, sem adivinhar vida útil",
+      "pdfPage": 15,
+      "cropBox": null,
+      "orientacao": "Se a marcação de data estiver acessível, leia os quatro algarismos: dois para a semana e dois para o ano. Exemplo didático: 3421 corresponde à semana 34 de 2021.",
+      "observacao": "Anote o código de cada pneu que conseguir ler, junto da observação de estado.",
+      "registro": "DE / DD / TE / TD: quais códigos ficaram legíveis?",
+      "atencao": "Pneu recente não é garantia de segurança. Data isolada não prevê durabilidade; não entre sob o carro para localizar o código."
+    },
+    {
+      "slot": 6,
+      "badge": "Verificação 13",
+      "section": "Dentro do carro",
+      "title": "Banco, volante, pedais e manopla",
+      "pdfPage": 16,
+      "cropBox": null,
+      "orientacao": "Olhe esses quatro pontos e compare com o histórico informado. Anote rasgos, desgaste forte e substituições relatadas. Veja se o vendedor consegue explicar diferenças que chamaram atenção.",
+      "observacao": "É uma checagem de coerência, combinada com os registros do item 03.",
+      "registro": "Qual ponto destoou do relato? Há registro ou explicação da troca?",
+      "atencao": "Não converta desgaste em quilômetros. Uma peça nova pode ter sido trocada por diferentes motivos."
+    },
+    {
+      "slot": 7,
+      "badge": "Verificação 15",
+      "section": "Dentro do carro",
+      "title": "Vidros elétricos, um por vez",
+      "pdfPage": 18,
+      "cropBox": null,
+      "orientacao": "Com o responsável indicando os comandos, acione subida e descida de cada vidro disponível. Observe se completa o percurso ou para, trava ou faz ruído. Mantenha mãos e objetos fora da abertura.",
+      "observacao": "Confira dianteiros e traseiros equipados, inclusive pelo comando da própria porta quando possível.",
+      "registro": "DE / DD / TE / TD: qual vidro falhou ou não foi testado?",
+      "atencao": "Não force um mecanismo travado. Se o recurso não existir no modelo, marque não se aplica."
+    },
+    {
+      "slot": 8,
+      "badge": "Verificação 19",
+      "section": "Dentro do carro",
+      "title": "Ar-condicionado: sai ar frio?",
+      "pdfPage": 22,
+      "cropBox": null,
+      "orientacao": "Peça ao responsável que mostre como ligar o ar-condicionado, ajustar para frio e usar a ventilação. Aguarde o funcionamento normal do sistema e perceba o ar nas saídas, sem inserir objetos.",
+      "observacao": "Anote se houve resfriamento perceptível e em que condição foi testado.",
+      "registro": "Foi testado e resfriou? Qual solução ficou combinada por escrito?",
+      "atencao": "Se não resfriou, não aceite como diagnóstico que é apenas gás. Não estime compressor, vazamento ou custo por conta própria."
+    },
+    {
+      "slot": 9,
+      "badge": "Verificação 25",
+      "section": "Carro parado",
+      "title": "Luzes do painel e mensagens",
+      "pdfPage": 28,
+      "cropBox": null,
+      "orientacao": "Peça a demonstração da ignição e da partida. Leia símbolos e mensagens e compare a sequência com o manual do modelo e ano. Anote o aviso e quando apareceu.",
+      "observacao": "Alguns avisos acendem em verificação inicial; o significado e o comportamento esperado variam por sistema.",
+      "registro": "Qual símbolo ou mensagem precisa ser conferido no manual?",
+      "atencao": "Nem toda luz deve apagar em qualquer situação. Luz apagada não certifica sistema íntegro. Aviso de segurança sem esclarecimento impede tratar o carro como pronto para passeio."
+    },
+    {
+      "slot": 10,
+      "badge": "Verificação 26",
+      "section": "Porta-malas",
+      "title": "Parte acessível e itens que acompanham o carro",
+      "pdfPage": 29,
+      "cropBox": null,
+      "orientacao": "Peça ao responsável que abra o porta-malas e mostre o compartimento acessível. Se houver piso removível próprio para isso, peça que ele o levante e apresente o estepe ou a solução prevista no modelo.",
+      "observacao": "Veja o aspecto aparente e registre as chaves, ferramentas e demais itens que serão entregues. Confirme a aplicação no manual.",
+      "registro": "O que foi mostrado e quais itens ficaram combinados?",
+      "atencao": "Não remova acabamento fixado, não faça força para retirar carga e não deite sob o carro. Marcas não dão diagnóstico de colisão."
+    }
+  ]
+}

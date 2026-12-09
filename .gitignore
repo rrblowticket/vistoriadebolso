@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vite/
+*.log
+pdf/build.html
+.DS_Store
+__pycache__/
+*.pyc
+raw_assets/
+.env
+.env.local

@@ -1,0 +1,299 @@
+{
+  "seo": {
+    "title": "Vistoria de Bolso | Guia para comprar carro usado",
+    "description": "Saiba o que observar na visita a um carro usado. Guia visual com 28 verificações. Escolha o Básico ou o Completo com quatro bônus. Garantia de 30 dias.",
+    "brandName": "Vistoria de Bolso",
+    "category": "Guia digital educativo para compra de carro usado"
+  },
+  "announcementBar": {
+    "prefix": "VISTORIA DE BOLSO • GUIA DIGITAL • GARANTIA DE 30 DIAS",
+    "showDate": false
+  },
+  "hero": {
+    "badge": "Material digital • Garantia de 30 dias",
+    "headline": "VAI COMPRAR UM CARRO USADO? SAIBA O QUE OBSERVAR, TESTAR E PERGUNTAR ANTES DE FECHAR NEGÓCIO.",
+    "subheadline": "Um guia visual com 28 verificações para organizar a visita, testar funções acessíveis e registrar dúvidas antes de decidir.",
+    "mockupImage": "/images/hero-mockup.webp",
+    "mockupAlt": "Manual Vistoria de Bolso com fichas visuais de apoio à visita a um carro usado.",
+    "paragraph": "Chegue sabendo por onde começar. Consulte as orientações no celular e anote o que foi demonstrado, o que não funcionou e o que ainda precisa de avaliação.",
+    "checklist": [
+      "33 páginas com fotos, esquemas e orientações de uso.",
+      "28 verificações para o comprador leigo, sem desmontagem.",
+      "Escolha o manual ou o kit com quatro bônus de apoio."
+    ],
+    "ctaText": "QUERO CONHECER OS PLANOS",
+    "ctaSubtext": "Material digital disponível após a confirmação do pagamento."
+  },
+  "carousel": {
+    "title": "VEJA COMO O GUIA ORGANIZA AS VERIFICAÇÕES NA PRÁTICA",
+    "subtitle": "Deslize ou toque para ampliar. Exemplos adaptados do PDF, com orientação, observação e registro de dúvidas.",
+    "items": [
+      {
+        "image": "/images/carousel/ficha-01.webp",
+        "alt": "Pintura: observar diferenças aparentes e registrar a região."
+      },
+      {
+        "image": "/images/carousel/ficha-02.webp",
+        "alt": "Folgas do capô e peças dianteiras: comparação visual do próprio carro."
+      },
+      {
+        "image": "/images/carousel/ficha-03.webp",
+        "alt": "Faróis e lanternas: pedir a demonstração do funcionamento."
+      },
+      {
+        "image": "/images/carousel/ficha-04.webp",
+        "alt": "Pneus: observar as partes acessíveis e registrar desgaste."
+      },
+      {
+        "image": "/images/carousel/ficha-05.webp",
+        "alt": "Data dos pneus: ler o código sem prever vida útil."
+      },
+      {
+        "image": "/images/carousel/ficha-06.webp",
+        "alt": "Interior: registrar desgaste sem estimar quilometragem."
+      },
+      {
+        "image": "/images/carousel/ficha-07.webp",
+        "alt": "Vidros elétricos: testar cada comando e identificar a porta."
+      },
+      {
+        "image": "/images/carousel/ficha-08.webp",
+        "alt": "Ar-condicionado: registrar o resfriamento nas condições testadas."
+      },
+      {
+        "image": "/images/carousel/ficha-09.webp",
+        "alt": "Painel: comparar avisos e mensagens com o manual do veículo."
+      },
+      {
+        "image": "/images/carousel/ficha-10.webp",
+        "alt": "Porta-malas: conferir itens e compartimento acessível."
+      }
+    ]
+  },
+  "features": {
+    "title": "UM GUIA VISUAL PARA USAR NA VISITA",
+    "items": [
+      {
+        "icon": "eye",
+        "text": "Exemplos visuais — localize o assunto e saiba o que observar no carro."
+      },
+      {
+        "icon": "layers",
+        "text": "Ordem de consulta — acompanhe a visita por etapas e evite esquecer verificações."
+      },
+      {
+        "icon": "smartphone",
+        "text": "Consulta no celular — leve o material digital para o encontro com o vendedor."
+      },
+      {
+        "icon": "check",
+        "text": "Instruções acessíveis — teste comandos disponíveis sem executar diagnóstico mecânico."
+      },
+      {
+        "icon": "clipboard",
+        "text": "Registro de dúvidas — descreva o que precisa ser esclarecido antes de decidir."
+      }
+    ]
+  },
+  "painTimer": {
+    "title": "VOCÊ SABERIA O QUE CONFERIR SE FOSSE VER UM CARRO USADO HOJE?",
+    "subtitle": "Confira os planos e a validade da condição especial do Completo.",
+    "initialMinutes": 15,
+    "ctaText": "QUERO ME PREPARAR PARA A VISITA"
+  },
+  "idealForYou": {
+    "title": "ESTE GUIA É PARA VOCÊ QUE QUER",
+    "items": [
+      {
+        "title": "COMPRAR O PRIMEIRO USADO",
+        "description": "Ter uma sequência de observação e perguntas, mesmo sem formação mecânica."
+      },
+      {
+        "title": "TROCAR DE CARRO COM CRITÉRIO",
+        "description": "Comparar o que foi anunciado com as informações e funções apresentadas na visita."
+      },
+      {
+        "title": "LEMBRAR DOS COMANDOS",
+        "description": "Conferir vidros, travas, som e climatização, conforme os equipamentos do modelo."
+      },
+      {
+        "title": "REGISTRAR O QUE CHAMOU ATENÇÃO",
+        "description": "Anotar lado, região, comando ou mensagem para pedir um esclarecimento preciso."
+      },
+      {
+        "title": "SABER O QUE FICOU PENDENTE",
+        "description": "Separar o que conseguiu verificar daquilo que ainda precisa de informação."
+      },
+      {
+        "title": "CONVERSAR COM O PROFISSIONAL",
+        "description": "Levar dúvidas organizadas para a avaliação mecânica ou cautelar necessária."
+      }
+    ]
+  },
+  "packageSection": {
+    "title": "CONHEÇA O KIT DO PLANO COMPLETO",
+    "badge": "MANUAL + QUATRO BÔNUS",
+    "cardTitle": "UM ROTEIRO PARA CONSULTAR, CONFERIR E REGISTRAR.",
+    "cardSubtitle": "No Completo, o manual acompanha quatro ferramentas e uma orientação de uso em texto.",
+    "mockupImage": "/images/package-mockup.webp",
+    "mockupAlt": "Plano Completo com manual Vistoria de Bolso e quatro bônus digitais.",
+    "items": [
+      "Manual visual digital de 33 páginas.",
+      "28 verificações organizadas por etapa da visita.",
+      "Fotos e esquemas junto às orientações.",
+      "Instruções para observações e comandos acessíveis.",
+      "Bônus 1: checklist preenchível.",
+      "Bônus 2: roteiro de visita em uma página.",
+      "Bônus 3: folha para levar ao profissional.",
+      "Bônus 4: fonte editável do manual em HTML.",
+      "Passo a passo de uso do kit em texto.",
+      "Material para consultar pelo celular ou computador."
+    ]
+  },
+  "bonusSection": {
+    "title": "NO PLANO COMPLETO, VOCÊ TAMBÉM RECEBE",
+    "subtitle": "Quatro ferramentas para apoiar o uso do manual antes, durante e depois da visita.",
+    "badge": "4 BÔNUS INCLUÍDOS NO COMPLETO",
+    "items": [
+      {
+        "number": 1,
+        "title": "Checklist preenchível",
+        "description": "Registre as verificações e as observações de cada carro. Use leitor de PDF compatível ou imprima.",
+        "value": "",
+        "image": "/images/bonus-1.webp"
+      },
+      {
+        "number": 2,
+        "title": "Roteiro de visita em uma página",
+        "description": "Consulte a ordem das etapas durante o encontro com o vendedor, sem perder a sequência da visita.",
+        "value": "",
+        "image": "/images/bonus-2.webp"
+      },
+      {
+        "number": 3,
+        "title": "Folha para levar ao profissional",
+        "description": "Organize sintomas, dúvidas e pendências para conversar com quem fará a avaliação do veículo.",
+        "value": "",
+        "image": "/images/bonus-3.webp"
+      },
+      {
+        "number": 4,
+        "title": "Fonte editável do manual",
+        "description": "Versão em HTML para personalizar o material com um editor compatível com esse formato.",
+        "value": "",
+        "image": "/images/bonus-4.webp"
+      }
+    ]
+  },
+  "pricing": {
+    "urgencyBadge": "DOIS PLANOS PARA ESCOLHER",
+    "title": "ESCOLHA COMO QUER SE PREPARAR PARA A COMPRA",
+    "basic": {
+      "name": "PLANO BÁSICO",
+      "subtitle": "Para quem quer somente o manual visual. Sem os quatro bônus.",
+      "items": [
+        "Manual visual de 33 páginas.",
+        "28 verificações para organizar a visita.",
+        "Fotos, esquemas e orientações para consulta digital.",
+        "Garantia de 30 dias."
+      ],
+      "ctaText": "QUERO O PLANO BÁSICO"
+    },
+    "complete": {
+      "badgeTop": "KIT COMPLETO",
+      "urgencyBadge": "MANUAL + FERRAMENTAS DE APOIO",
+      "name": "PLANO COMPLETO",
+      "mockupImage": "/images/package-mockup.webp",
+      "mockupAlt": "Manual e quatro bônus incluídos no Plano Completo.",
+      "highlightPill": "INCLUI OS 4 BÔNUS",
+      "items": [
+        "Manual visual: 33 páginas e 28 verificações.",
+        "Checklist preenchível.",
+        "Roteiro de visita em uma página.",
+        "Folha para levar ao profissional.",
+        "Fonte editável do manual em HTML.",
+        "Passo a passo de uso do kit em texto.",
+        "Material digital para consultar durante a compra.",
+        "Garantia de 30 dias."
+      ],
+      "ctaText": "QUERO O PLANO COMPLETO"
+    },
+    "callout": {
+      "title": "LEVE UM ROTEIRO. VOLTE COM SUAS DÚVIDAS REGISTRADAS.",
+      "description": "O material ajuda a organizar a visita. Consulta de histórico, cautelar e avaliação mecânica são serviços separados."
+    },
+    "securityFooter": "Material digital • Garantia de 30 dias nos dois planos"
+  },
+  "guarantee": {
+    "badgeDays": "30 DIAS",
+    "title": "VOCÊ TEM 30 DIAS PARA AVALIAR O MATERIAL",
+    "introBold": "Conheça o guia e veja se ele atende à sua necessidade.",
+    "introText": "Durante os 30 dias após a compra, você pode solicitar o reembolso se:",
+    "bullets": [
+      "O conteúdo não atender ao que você esperava.",
+      "O formato do material não for adequado para você.",
+      "Você decidir não continuar com a compra."
+    ],
+    "closing": "Solicite o reembolso pela plataforma de compra dentro do prazo de 30 dias. A garantia se refere ao material digital, não à condição do carro escolhido."
+  },
+  "faq": {
+    "title": "PERGUNTAS FREQUENTES",
+    "items": [
+      {
+        "question": "Preciso entender de mecânica para usar?",
+        "answer": "Não. O guia orienta observações e testes acessíveis ao leigo. Diagnósticos e inspeções especializadas continuam com profissionais."
+      },
+      {
+        "question": "O que muda entre o Básico e o Completo?",
+        "answer": "O Básico traz o manual. O Completo acrescenta os quatro bônus e a orientação de uso em texto. Os dois têm garantia de 30 dias."
+      },
+      {
+        "question": "Posso acessar no celular? Recebo livro físico?",
+        "answer": "Você recebe arquivos digitais, sem envio físico. Consulte no celular ou computador; para preencher os PDFs, use leitor compatível com formulários."
+      },
+      {
+        "question": "Como recebo acesso e qual é a garantia?",
+        "answer": "Após a confirmação do pagamento, siga as instruções da plataforma de compra. Você tem 30 dias após a compra para solicitar reembolso."
+      },
+      {
+        "question": "O material aprova o carro ou substitui uma cautelar?",
+        "answer": "Não. Ele organiza a visita e as dúvidas, sem excluir problemas ocultos. Consulta do histórico, cautelar e avaliação mecânica são contratadas separadamente."
+      },
+      {
+        "question": "O que é fonte editável e os três complementos estão incluídos?",
+        "answer": "A fonte é uma versão HTML para editor compatível. Consulta Veicular Guiada, Pergunte Antes de Comprar e Antes do Pix são opcionais e vendidos à parte."
+      }
+    ]
+  },
+  "footer": {
+    "copyright": "© Vistoria de Bolso. Todos os direitos reservados.",
+    "disclaimer": "Material educativo digital para organizar observações e perguntas na compra de carro usado. Não substitui avaliação profissional e não garante ausência de defeitos ou fraudes. Este site não é afiliado ao Facebook ou à Meta. Consulte a identificação do produtor, o suporte e as condições de compra no checkout."
+  },
+  "upsellModal": {
+    "eyebrow": "Antes de seguir com o Básico",
+    "titlePrefix": "Prefere o kit Completo por",
+    "description": "Leve o mesmo manual com checklist preenchível, roteiro de visita, folha para o profissional, fonte editável e orientação de uso em texto.",
+    "badge": "ACRESCENTE OS QUATRO BÔNUS AO SEU KIT",
+    "sublabel": "Valor total do Completo nesta condição; não é uma cobrança adicional ao Básico.",
+    "acceptCtaPrefix": "QUERO O COMPLETO POR",
+    "declineIntro": "Quer manter somente o manual?",
+    "declineCtaPrefix": "SEGUIR COM O BÁSICO POR"
+  },
+  "exitOfferModal": {
+    "eyebrow": "Uma condição para você avaliar",
+    "title": "AINDA ESTÁ DECIDINDO? VEJA ESTA CONDIÇÃO DO COMPLETO.",
+    "description": "O kit inclui o manual, os quatro bônus e a orientação de uso em texto. Confira a validade desta oferta antes de escolher.",
+    "timerLabel": "Condição válida por",
+    "initialSeconds": 300,
+    "ctaPrefix": "QUERO O COMPLETO POR",
+    "sublabel": "Preço total do Completo nesta oferta • Garantia de 30 dias",
+    "dismissText": "Não quero esta oferta. Continuar na página."
+  },
+  "scrollNudge": {
+    "defaultTitle": "Vistoria de Bolso",
+    "endTitle": "Escolha o seu plano",
+    "defaultSubtitle": "Básico R$ 17,90 • Completo R$ 29,90",
+    "endSubtitle": "Manual digital • Garantia de 30 dias",
+    "ctaText": "VER PLANOS"
+  }
+}

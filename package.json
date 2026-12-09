@@ -1,0 +1,19 @@
+{
+  "name": "vistoriadebolso",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Página de Vendas Vistoria de Bolso — Manual Visual em PDF de 33 Páginas e 28 Verificações + 4 Bônus (adaptada 1:1 do template-lowticket).",
+  "scripts": {
+    "sync": "node scripts/sync-config.mjs",
+    "optimize:images": "python3 scripts/optimize-images.py",
+    "prepare:mockups": "python3 scripts/prepare-mockups.py",
+    "import:csv": "node scripts/import-csv.mjs",
+    "generate:demo-assets": "python3 scripts/generate-demo-assets.py",
+    "generate:carousel": "python3 scripts/generate-carousel.py",
+    "generate:pdf": "python3 scripts/generate-pdf.py",
+    "build:sales": "npm run sync && npm --prefix pagina-vendas run build",
+    "build:webapp": "npm run sync && npm --prefix webapp run build",
+    "build:all": "npm run sync && npm --prefix pagina-vendas run build && npm --prefix webapp run build",
+    "test": "node --test pagina-vendas/tests/validate.test.mjs"
+  }
+}

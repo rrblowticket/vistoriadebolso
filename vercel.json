@@ -1,0 +1,11 @@
+{
+  "installCommand": "npm --prefix pagina-vendas install",
+  "buildCommand": "npm run build:sales",
+  "outputDirectory": "pagina-vendas/dist",
+  "rewrites": [
+    {
+      "source": "/((?!images/|assets/|favicon|apple-touch-icon|robots\\.txt|sitemap\\.xml).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

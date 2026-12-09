@@ -1,0 +1,43 @@
+{
+  "name": "Vistoria de Bolso — Editorial Automotivo",
+  "fonts": {
+    "heading": "Archivo Black",
+    "body": "Inter",
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap"
+  },
+  "colors": {
+    "topBarBg": "#152126",
+    "topBarText": "#FFFFFF",
+    "primary": "#146348",
+    "primaryDark": "#152126",
+    "primaryText": "#FFFFFF",
+    "accent": "#F4B544",
+    "accentText": "#152126",
+    "ctaGreen": "#146348",
+    "ctaGreenShadow": "#0C4632",
+    "ctaText": "#FFFFFF",
+    "statusOk": "#10B981",
+    "statusDefect": "#EF4444",
+    "background": "#F6F7F3",
+    "surface": "#FFFFFF",
+    "text": "#152126",
+    "textMuted": "#4B5B53",
+    "heroPillBg": "#E6EEE6",
+    "heroPillText": "#103F2E",
+    "heroListText": "#FFFFFF",
+    "bonusCardBg": "#F6F7F3",
+    "bonusTagBg": "#F4B544",
+    "bonusTagText": "#152126",
+    "bonusValueBg": "#152126",
+    "mintBg": "#E6EEE6",
+    "mintBorder": "#A9C2B1",
+    "footerBg": "#152126",
+    "footerText": "#FFFFFF",
+    "gold": "#F4B544",
+    "danger": "#B42318"
+  },
+  "layout": {
+    "radiusPx": 18,
+    "containerMaxPx": 1200
+  }
+}

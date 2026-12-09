@@ -1,0 +1,39 @@
+{
+  "productName": "Vistoria de Bolso — Guia visual do comprador de carro usado",
+  "bonusesIncludedByPlan": {
+    "basic": false,
+    "complete": true
+  },
+  "checkoutLinks": {
+    "basic": "LINK_CHECKOUT_BASICO",
+    "complete": "LINK_CHECKOUT_COMPLETO",
+    "upsellComplete": "LINK_CHECKOUT_UPSELL",
+    "exitComplete": "LINK_CHECKOUT_EXIT"
+  },
+  "prices": {
+    "basicOriginal": "",
+    "basicCurrent": "R$ 17,90",
+    "basicNumeric": "17.90",
+    "basicInstallments": "",
+    "basicSavings": "",
+    "completeOriginal": "",
+    "completeCurrent": "R$ 29,90",
+    "completeNumeric": "29.90",
+    "completeInstallments": "",
+    "completeSavings": "",
+    "upsellComplete": "R$ 21,90",
+    "exitComplete": "R$ 21,90"
+  },
+  "tracking": {
+    "utmScriptUrl": "",
+    "pixelScriptUrl": "",
+    "siteUrl": ""
+  },
+  "campaign": {
+    "mode": "preview",
+    "deadlineIso": "",
+    "painDurationMinutes": 15,
+    "exitDurationSeconds": 300,
+    "enforceRealCheckoutExpiry": false
+  }
+}
