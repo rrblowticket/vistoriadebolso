@@ -5,10 +5,10 @@
     "complete": true
   },
   "checkoutLinks": {
-    "basic": "LINK_CHECKOUT_BASICO",
-    "complete": "LINK_CHECKOUT_COMPLETO",
-    "upsellComplete": "LINK_CHECKOUT_UPSELL",
-    "exitComplete": "LINK_CHECKOUT_EXIT"
+    "basic": "https://pay.hotmart.com/P108892525N?off=unlx5z1j&checkoutMode=10",
+    "complete": "https://pay.hotmart.com/P108892525N?off=m8e06n39&checkoutMode=10",
+    "upsellComplete": "https://pay.hotmart.com/P108892525N?off=z0i4qxac&checkoutMode=10",
+    "exitComplete": "https://pay.hotmart.com/P108892525N?off=z0i4qxac&checkoutMode=10"
   },
   "prices": {
     "basicOriginal": "",
