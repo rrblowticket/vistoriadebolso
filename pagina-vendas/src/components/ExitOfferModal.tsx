@@ -213,7 +213,7 @@ const ExitOfferModal = ({
           id="exit-modal-title"
           className="mt-2 text-2xl font-black leading-[1.12] tracking-[-0.02em] text-[#152126] sm:text-[26px]"
         >
-          {exitOfferModal.title}
+          {exitOfferModal.titlePrefix} {activePrice}.
         </h2>
 
         <p className="mt-3 text-sm leading-relaxed text-[#4B5B53] sm:text-[15px]">
@@ -246,10 +246,14 @@ const ExitOfferModal = ({
             </p>
           )}
 
-          <p className="mt-2 text-xs font-semibold text-[#103F2E] sm:text-[13px]">
+          <p className="mt-2.5 text-xs font-bold text-[#103F2E] sm:text-[13px]">
             {expired
-              ? "Condição promocional encerrada • Kit Completo pelo valor regular"
+              ? "Condição promocional encerrada • PDF único de 58 páginas pelo valor regular"
               : exitOfferModal.sublabel}
+          </p>
+
+          <p className="mt-1 text-xs font-medium text-[#4B5B53]">
+            {activePrice} {exitOfferModal.priceNote}
           </p>
 
           <a

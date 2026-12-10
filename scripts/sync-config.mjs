@@ -63,7 +63,7 @@ function renderSalesIndexHtml(theme, offer, salesPage) {
   const completeOfferSchema = {
     "@type": "Offer",
     name: salesPage.pricing.complete.name,
-    description: `${salesPage.packageSection.badge}: ${salesPage.packageSection.cardSubtitle}`,
+    description: salesPage.pricing.complete.subtitle,
     price: offer.prices.completeNumeric,
     priceCurrency: "BRL",
     availability: "https://schema.org/InStock",
@@ -127,7 +127,8 @@ function renderSalesIndexHtml(theme, offer, salesPage) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(salesPage.seo.title)}</title>
     <meta name="description" content="${escapeHtml(salesPage.seo.description)}" />
-${headExtraLines.join("\n")}${headExtraLines.length ? "\n" : ""}    <meta property="og:type" content="website" />
+${headExtraLines.join("\n")}${headExtraLines.length ? "\n" : ""}    <link rel="preload" as="image" href="${escapeHtml(heroImagePath)}" fetchpriority="high" />
+    <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content="${escapeHtml(salesPage.seo.title)}" />
     <meta property="og:description" content="${escapeHtml(salesPage.seo.description)}" />

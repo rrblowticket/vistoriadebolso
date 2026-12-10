@@ -27,7 +27,7 @@ function readAllSrcFiles(dir) {
   return out;
 }
 
-test("Checkout links have all 4 slots, no UTMs, and no leftover external store links", () => {
+test("Checkout links have all 4 placeholders, prices are R$ 17,90 / R$ 29,90 / R$ 21,90, and no UTMs", () => {
   assert.deepEqual(Object.keys(offer.checkoutLinks).sort(), [
     "basic",
     "complete",
@@ -35,22 +35,80 @@ test("Checkout links have all 4 slots, no UTMs, and no leftover external store l
     "upsellComplete",
   ]);
   for (const url of Object.values(offer.checkoutLinks)) {
+    assert.ok(String(url).startsWith("LINK_CHECKOUT_"), `Checkout deve permanecer como placeholder: ${url}`);
     assert.ok(!String(url).toLowerCase().includes("utm_"), `URL não deve conter utm_: ${url}`);
     assert.ok(!String(url).includes("cakto.com.br"), `URL antiga encontrada: ${url}`);
   }
+  assert.equal(offer.prices.basicCurrent, "R$ 17,90");
+  assert.equal(offer.prices.completeCurrent, "R$ 29,90");
+  assert.equal(offer.prices.upsellComplete, "R$ 21,90");
+  assert.equal(offer.prices.exitComplete, "R$ 21,90");
 });
 
-test("Bonuses only included in Plano Completo, PricingSection respects it, and BonusSection has 4 items", () => {
+test("New 4 bonuses align with images, alt text, PricingSection, comparison table, and modals", () => {
   assert.equal(offer.bonusesIncludedByPlan.basic, false);
   assert.equal(offer.bonusesIncludedByPlan.complete, true);
   assert.ok(pricingSource.includes("bonusesIncludedByPlan.basic"));
   assert.ok(pricingSource.includes("bonusesIncludedByPlan.complete"));
+  assert.ok(pricingSource.includes("comparisonRows"));
+
+  const expectedBonuses = [
+    {
+      number: 1,
+      title: "Antes de Escolher o Modelo",
+      subtitle: "Pesquise o carro além da aparência.",
+      image: "/images/01-bonus-antes-de-escolher-o-modelo.webp",
+      alt: "Bônus 1: Antes de Escolher o Modelo, do Vistoria de Bolso.",
+    },
+    {
+      number: 2,
+      title: "Não Seja Enrolado na Oficina",
+      subtitle: "Entenda a avaliação e o orçamento.",
+      image: "/images/02-bonus-nao-seja-enrolado-na-oficina.webp",
+      alt: "Bônus 2: Não Seja Enrolado na Oficina, do Vistoria de Bolso.",
+    },
+    {
+      number: 3,
+      title: "Comprei e Deu Problema",
+      subtitle: "Seus primeiros passos.",
+      image: "/images/03-bonus-comprei-e-deu-problema.webp",
+      alt: "Bônus 3: Comprei e Deu Problema, do Vistoria de Bolso.",
+    },
+    {
+      number: 4,
+      title: "Seguro sem Surpresa",
+      subtitle: "Compare antes de contratar.",
+      image: "/images/04-bonus-seguro-sem-surpresa.webp",
+      alt: "Bônus 4: Seguro sem Surpresa, do Vistoria de Bolso.",
+    },
+  ];
+
+  assert.equal(salesPage.bonusSection.eyebrow, "EXCLUSIVOS DO PLANO COMPLETO");
   assert.equal(salesPage.bonusSection.items.length, 4);
-  assert.ok(!existsSync(path.join(salesRoot, "public", "images", "bonus-5.webp")));
-  assert.ok(!existsSync(path.join(salesRoot, "public", "images", "bonus-6.webp")));
+  for (let i = 0; i < 4; i++) {
+    const actual = salesPage.bonusSection.items[i];
+    const exp = expectedBonuses[i];
+    assert.equal(actual.number, exp.number);
+    assert.equal(actual.title, exp.title);
+    assert.equal(actual.subtitle, exp.subtitle);
+    assert.equal(actual.image, exp.image);
+    assert.equal(actual.alt, exp.alt);
+    assert.equal(actual.value, "");
+  }
+
+  for (let old = 1; old <= 6; old++) {
+    assert.ok(!existsSync(path.join(salesRoot, "public", "images", `bonus-${old}.webp`)), `Arquivo antigo bonus-${old}.webp não deve existir`);
+  }
+
+  const basicBlob = JSON.stringify(salesPage.pricing.basic);
+  assert.ok(!/58\s*p[aá]ginas/i.test(basicBlob), "Plano básico não pode mencionar 58 páginas");
+  assert.ok(/58\s*p[aá]ginas/i.test(JSON.stringify(salesPage.pricing.complete)), "Plano completo deve mencionar 58 páginas");
+  assert.ok(/58\s*p[aá]ginas/i.test(salesPage.upsellModal.sublabel), "UpsellModal deve mencionar 58 páginas");
+  assert.ok(/58\s*p[aá]ginas/i.test(salesPage.exitOfferModal.sublabel), "ExitOfferModal deve mencionar 58 páginas");
+  assert.equal(salesPage.pricing.comparisonRows.filter((r) => r.exclusiveComplete).length, 5);
 });
 
-test("index.html JSON-LD prices match config/offer.json and SEO/tracking rules are respected", () => {
+test("index.html JSON-LD prices, preload, robots, and zero tracking rules are respected", () => {
   const matches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   assert.ok(matches.length >= 2, "Product and FAQPage JSON-LD blocks must exist");
   const productSchema = JSON.parse(matches[0][1]);
@@ -65,6 +123,8 @@ test("index.html JSON-LD prices match config/offer.json and SEO/tracking rules a
   assert.ok(!html.includes("21.90"), "Oferta de popup de 21.90 não deve ser anunciada no JSON-LD público");
   assert.ok(!html.match(/utmify|utm-script\.js|pixel\.js|fec7629e/i), "Nenhum script tracking externo não autorizado deve estar ativo");
   assert.ok(html.includes('name="robots" content="noindex, nofollow"'), "Prévia sem checkout ativo deve conter noindex");
+  assert.ok(html.includes('<link rel="preload" as="image" href="/images/hero-mockup.webp"'), "Preload da imagem Hero deve existir");
+  assert.ok(!/data:image\/(?:png|jpeg|webp);base64,/i.test(html), "Não usar imagens raster base64 no index.html");
 });
 
 test("All referenced images exist, every .webp is under 120KB, and dimensions/RGBA alpha match contract", () => {
@@ -96,20 +156,18 @@ test("All referenced images exist, every .webp is under 120KB, and dimensions/RG
   checkDirWebp(path.join(salesRoot, "public", "images"));
   checkDirWebp(path.join(repoRoot, "carrossel_pagina"));
 
-  // Verifica dimensões exatas e transparência real via Pillow
   const pyCheck = `
-import json
 from pathlib import Path
 from PIL import Image
 
 root = Path(${JSON.stringify(repoRoot)})
 expected_mockups = {
     "pagina-vendas/public/images/hero-mockup.webp": (1000, 1000),
-    "pagina-vendas/public/images/package-mockup.webp": (800, 800),
-    "pagina-vendas/public/images/bonus-1.webp": (700, 700),
-    "pagina-vendas/public/images/bonus-2.webp": (700, 700),
-    "pagina-vendas/public/images/bonus-3.webp": (700, 700),
-    "pagina-vendas/public/images/bonus-4.webp": (700, 700),
+    "pagina-vendas/public/images/package-mockup.webp": (900, 900),
+    "pagina-vendas/public/images/01-bonus-antes-de-escolher-o-modelo.webp": (1024, 1024),
+    "pagina-vendas/public/images/02-bonus-nao-seja-enrolado-na-oficina.webp": (1024, 1024),
+    "pagina-vendas/public/images/03-bonus-comprei-e-deu-problema.webp": (1024, 1024),
+    "pagina-vendas/public/images/04-bonus-seguro-sem-surpresa.webp": (1024, 1024),
 }
 for rel, (ew, eh) in expected_mockups.items():
     with Image.open(root / rel) as im:
@@ -138,22 +196,41 @@ test("All 10 carousel cards match identically in carrossel_pagina/ and pagina-ve
   }
 });
 
-test("Guarantee is 30 days, zero legacy 15-day/50-fichas/back-button-hijack strings remain, and campaign config exists", () => {
+test("Zero legacy bonus/claim terms remain, single H1 exists, and no back-button hijacking", () => {
   assert.equal(salesPage.guarantee.badgeDays, "30 DIAS");
   assert.equal(salesPage.announcementBar.showDate, false);
   assert.ok(offer.campaign && typeof offer.campaign.painDurationMinutes === "number");
 
-  const forbidden = [/15\s*dias/i, /50\s*fichas/i, /100\s*imagens/i, /30\s*segundos/i, /47\s*pontos/i, /100x/i, /zero\s*risco/i];
+  const forbidden = [
+    /checklist\s*preench[ií]vel/i,
+    /roteiro\s*de\s*visita/i,
+    /folha\s*para\s*(?:levar\s*ao\s*)?profissional/i,
+    /fonte\s*edit[aá]vel/i,
+    /autom[aá]tico\s*usado\s*sem\s*mist[eé]rio/i,
+    /47\s*pontos/i,
+    /52\s*p[aá]ginas/i,
+    /15\s*dias/i,
+    /15\s*minutos/i,
+    /50\s*fichas/i,
+    /100\s*imagens/i,
+    /30\s*segundos/i,
+    /100x/i,
+    /zero\s*risco/i,
+  ];
   const jsonText = readFileSync(path.join(repoRoot, "config", "sales-page.json"), "utf8");
   for (const rx of forbidden) {
-    assert.ok(!rx.test(jsonText), `Termo legado proibido encontrado em sales-page.json: ${rx}`);
-    assert.ok(!rx.test(html), `Termo legado proibido encontrado em index.html: ${rx}`);
+    assert.ok(!rx.test(jsonText), `Termo antigo/proibido encontrado em sales-page.json: ${rx}`);
+    assert.ok(!rx.test(html), `Termo antigo/proibido encontrado em index.html: ${rx}`);
   }
 
   const srcFiles = readAllSrcFiles(path.join(salesRoot, "src"));
+  let h1Count = 0;
   for (const f of srcFiles) {
     assert.ok(!f.content.includes("history.pushState"), `Proibido manipular history.pushState em ${f.path}`);
     assert.ok(!f.content.includes("popstate"), `Proibido interceptar popstate em ${f.path}`);
     assert.ok(!f.content.includes("Placeholder ativo"), `Mensagem de dev exposta em ${f.path}`);
+    assert.ok(!/data:image\/(?:png|jpeg|webp);base64,/i.test(f.content), `Proibida imagem raster base64 em ${f.path}`);
+    h1Count += (f.content.match(/<h1[\s>]/g) || []).length;
   }
+  assert.equal(h1Count, 1, `Deve existir exatamente um <h1> em src/, encontrado: ${h1Count}`);
 });

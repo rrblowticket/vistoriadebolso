@@ -132,7 +132,7 @@ const UpsellModal = ({ open, onClose, returnFocusTo }: UpsellModalProps) => {
           id="upsell-modal-title"
           className="mt-2 text-2xl font-black leading-[1.12] tracking-[-0.02em] text-[#152126] sm:text-[27px]"
         >
-          {upsellModal.titlePrefix} {activePrice}
+          {upsellModal.titlePrefix} {activePrice}.
         </h2>
 
         <p className="mt-3 text-sm leading-relaxed text-[#4B5B53] sm:text-[15px]">
@@ -160,8 +160,14 @@ const UpsellModal = ({ open, onClose, returnFocusTo }: UpsellModalProps) => {
             </p>
           )}
 
-          <p className="mt-2 text-[13px] font-semibold text-[#103F2E] sm:text-sm">
-            {upsellModal.sublabel}
+          <p className="mt-2.5 text-[13px] font-bold text-[#103F2E] sm:text-sm">
+            {promoExpired
+              ? "Condição promocional encerrada • Plano Completo em PDF de 58 páginas."
+              : upsellModal.sublabel}
+          </p>
+
+          <p className="mt-1 text-xs font-medium text-[#4B5B53]">
+            {activePrice} {upsellModal.priceNote}
           </p>
 
           <a

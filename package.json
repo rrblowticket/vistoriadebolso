@@ -2,7 +2,7 @@
   "name": "vistoriadebolso",
   "version": "1.0.0",
   "private": true,
-  "description": "Página de Vendas Vistoria de Bolso — Manual Visual em PDF de 33 Páginas e 28 Verificações + 4 Bônus (adaptada 1:1 do template-lowticket).",
+  "description": "Página de Vendas Vistoria de Bolso — Manual Visual + 4 Bônus em PDF Único de 58 Páginas (adaptada 1:1 do template-lowticket).",
   "scripts": {
     "sync": "node scripts/sync-config.mjs",
     "optimize:images": "python3 scripts/optimize-images.py",

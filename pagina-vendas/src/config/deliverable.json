@@ -1,14 +1,14 @@
 {
   "productTitle": "Vistoria de Bolso",
   "productSubtitle": "Guia visual do comprador de carro usado",
-  "storageKey": "template_lowticket_checklist_v1",
+  "storageKey": "vistoriadebolso_v1",
   "currencySymbol": "R$",
-  "coverTag": "GUIA DIGITAL DE BOLSO • WEB APP + PDF",
+  "coverTag": "GUIA DIGITAL • 28 VERIFICAÇÕES + 4 BÔNUS",
   "quickStartSteps": [
-    "Selecione o módulo que deseja inspecionar na barra superior.",
-    "Compare a imagem PADRÃO ORIGINAL (verde) com o ALERTA DE DEFEITO (vermelho) e leia o texto exato da seta.",
-    "Execute o Teste Prático de 30 segundos e toque em OK ou Defeito para salvar no seu Checklist.",
-    "Ao finalizar, abra a Calculadora para somar os defeitos achados e gerar o argumento de desconto."
+    "Consulte o módulo correspondente na sequência da visita ao veículo.",
+    "Observe os detalhes indicados nas imagens e leia o texto de orientação.",
+    "Solicite a demonstração dos comandos acessíveis e registre suas dúvidas.",
+    "No Plano Completo, consulte também os 4 guias extras no PDF único de 58 páginas."
   ],
   "modules": [
     {
@@ -203,70 +203,47 @@
   "bonuses": [
     {
       "number": 1,
-      "title": "Checklist Interativo de 15 Minutos",
-      "badge": "Bônus #1",
-      "summary": "Sequência guiada por setor para validar cada item sem pular etapas.",
+      "title": "Antes de Escolher o Modelo",
+      "badge": "Bônus 1",
+      "summary": "Pesquise o carro além da aparência.",
       "content": [
-        "1. Comece sempre pela verificação visual externa sob luz natural ou lanterna.",
-        "2. Avance para o módulo de núcleo e fluidos com o conjunto desligado e frio.",
-        "3. Verifique o conjunto dinâmico e desgastes de contato antes do teste em movimento.",
-        "4. Compare sinais internos de uso real com o histórico informado pelo vendedor.",
-        "5. Só negocie valores após validar todas as identificações e registros oficiais."
+        "Pesquise a versão exata antes de investir tempo em visitas.",
+        "Verifique a manutenção prevista e a disponibilidade de peças.",
+        "Confira recalls abertos e chegue à visita com dúvidas objetivas."
       ]
     },
     {
       "number": 2,
-      "title": "Roteiro de Abordagem e Barganha",
-      "badge": "Bônus #2",
-      "summary": "Como apresentar os defeitos encontrados com calma para conseguir desconto real.",
+      "title": "Não Seja Enrolado na Oficina",
+      "badge": "Bônus 2",
+      "summary": "Entenda a avaliação e o orçamento.",
       "content": [
-        "Nunca discuta opinião: mostre o comparativo visual e o custo médio do reparo.",
-        "Agrupe pendências pequenas em um pacote único de abatimento no valor final.",
-        "Se encontrar defeito estrutural ou de adulteração grave, encerre a negociação imediatamente."
+        "Como contratar uma avaliação pré-compra sem atropelos.",
+        "Como pedir explicações claras sobre cada recomendação técnica.",
+        "Conferência de peças, mão de obra e serviços antes de autorizar despesas."
       ]
     },
     {
       "number": 3,
-      "title": "Dossiê dos 12 Sinais Ocultos",
-      "badge": "Bônus #3",
-      "summary": "Pontos discretos que entregam uso intenso ou reparo maquiado.",
+      "title": "Comprei e Deu Problema",
+      "badge": "Bônus 3",
+      "summary": "Seus primeiros passos.",
       "content": [
-        "Brilho excessivo em superfícies originalmente foscas ou recém-pintadas.",
-        "Diferença de textura entre lados esquerdo e direito de conjuntos simétricos.",
-        "Parafusos sem tinta de fábrica ou com marcas recentes de ferramenta.",
-        "Etiquetas ausentes, rasgadas ou sem padrão de fonte original."
+        "Como registrar ocorrências e organizar documentos de compra.",
+        "Como formalizar a comunicação com o vendedor.",
+        "Diferenças práticas entre compra de loja e compra de particular."
       ]
     },
     {
       "number": 4,
-      "title": "Guia de Perguntas-Chave",
-      "badge": "Bônus #4",
-      "summary": "7 perguntas objetivas para testar a transparência de quem está vendendo.",
+      "title": "Seguro sem Surpresa",
+      "badge": "Bônus 4",
+      "summary": "Compare antes de contratar.",
       "content": [
-        "1. Qual foi a última manutenção preventiva realizada e há comprovante?",
-        "2. Há algum registro de sinistro, leilão ou reparo estrutural anterior?",
-        "3. O titular no documento é o mesmo que receberá o pagamento?",
-        "4. Posso realizar inspeção completa a frio antes do teste em funcionamento?",
-        "5. Todos os itens originais e manuais acompanham o bem?"
+        "Conferência de coberturas, limites e franquias nas propostas.",
+        "Atenção às regras de assistência e exclusões de apólice.",
+        "Perguntas para comparar condições reais além do valor da parcela."
       ]
-    },
-    {
-      "number": 5,
-      "title": "Protocolo Anti-Golpe na Transferência",
-      "badge": "Bônus #5",
-      "summary": "Conferência obrigatória antes de fazer qualquer PIX ou assinatura.",
-      "content": [
-        "Confira o nome completo e CPF/CNPJ da conta recebedora contra o documento oficial.",
-        "Desconfie de histórias de 'parente', 'despachante' ou 'preço abaixo por urgência'.",
-        "Valide todos os códigos de segurança e registros oficiais no aplicativo governamental."
-      ]
-    },
-    {
-      "number": 6,
-      "title": "Modelo de Termo / Acordo Blindado (Editável)",
-      "badge": "Bônus #6",
-      "summary": "Copie, edite os campos entre colchetes e use para formalizar sua negociação.",
-      "editableTemplate": "TERMO PARTICULAR DE COMPRA, VENDA E RESPONSABILIDADE\n\nVENDEDOR(A): [NOME COMPLETO], CPF/CNPJ [DOCUMENTO].\nCOMPRADOR(A): [NOME COMPLETO], CPF/CNPJ [DOCUMENTO].\nOBJETO: [DESCRIÇÃO DETALHADA E NÚMERO DE IDENTIFICAÇÃO].\nVALOR ACORDADO: R$ [VALOR FINAL], pago após conferência documental.\n\nCLÁUSULA 1 (PROCEDÊNCIA E VÍCIOS OCULTOS): O VENDEDOR declara que o objeto é legítimo, livre de ônus, restrições judiciais ou adulterações, responsabilizando-se civilmente por eventuais pendências anteriores à data da entrega.\n\nCLÁUSULA 2 (HISTÓRICO ANTERIOR): Multas, débitos ou ocorrências anteriores à assinatura são de responsabilidade exclusiva do VENDEDOR.\n\nLocal e data: [CIDADE/UF], [DATA].\n\n____________________________________\nAssinatura do Vendedor\n\n____________________________________\nAssinatura do Comprador"
     }
   ]
 }

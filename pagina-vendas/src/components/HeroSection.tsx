@@ -49,16 +49,18 @@ const HeroSection = () => {
         </p>
 
         <div className="my-6 flex justify-center">
-          <img
-            src={hero.mockupImage}
-            alt={hero.mockupAlt}
-            width={1000}
-            height={1000}
-            loading="eager"
-            fetchPriority="high"
-            decoding="sync"
-            className="mx-auto max-h-[380px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(21,33,38,0.34)] sm:max-h-[480px]"
-          />
+          <div className="mx-auto aspect-square w-full max-w-[340px] sm:max-w-[460px]">
+            <img
+              src={hero.mockupImage}
+              alt={hero.mockupAlt}
+              width={1000}
+              height={1000}
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
+              className="h-full w-full object-contain drop-shadow-[0_18px_28px_rgba(21,33,38,0.34)]"
+            />
+          </div>
         </div>
 
         <p

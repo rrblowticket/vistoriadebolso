@@ -3,11 +3,10 @@
 
 import argparse
 import importlib.util
-from collections import deque
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -22,16 +21,20 @@ _opt_spec.loader.exec_module(_opt_mod)
 save_webp_respecting_quality = _opt_mod.save_webp_respecting_quality
 
 
-def fit_on_square_rgba(img: Image.Image, target_size: int, pad_ratio: float = 0.03) -> Image.Image:
-    """Recorta o bounding box útil e centraliza proporcionalmente no canvas RGBA quadrado."""
+def _crop_tight_rgba(img: Image.Image, alpha_threshold: int = 12) -> Image.Image:
     arr = np.array(img.convert("RGBA"))
     alpha = arr[:, :, 3]
-    ys, xs = np.where(alpha > 12)
+    ys, xs = np.where(alpha > alpha_threshold)
     if len(xs) == 0 or len(ys) == 0:
         raise RuntimeError("Imagem resultou totalmente transparente após recorte.")
     x0, x1 = int(xs.min()), int(xs.max()) + 1
     y0, y1 = int(ys.min()), int(ys.max()) + 1
-    cropped = Image.fromarray(arr[y0:y1, x0:x1], mode="RGBA")
+    return Image.fromarray(arr[y0:y1, x0:x1], mode="RGBA")
+
+
+def fit_on_square_rgba(img: Image.Image, target_size: int, pad_ratio: float = 0.03) -> Image.Image:
+    """Recorta o bounding box útil e centraliza proporcionalmente no canvas RGBA quadrado."""
+    cropped = _crop_tight_rgba(img)
 
     usable = max(1, round(target_size * (1.0 - 2.0 * pad_ratio)))
     scale = min(usable / cropped.width, usable / cropped.height)
@@ -79,6 +82,34 @@ def _c_connected_bg_removal(
     return fg
 
 
+def _apply_clean_alpha_and_decontaminate(
+    rgb: np.ndarray, fg: np.ndarray, halo_mode: str = "bright"
+) -> Image.Image:
+    # Suavização subpixel de 1px na borda + descontaminação de halo externo (claro ou escuro)
+    dist_out = ndimage.distance_transform_edt(~fg)
+    dist_in = ndimage.distance_transform_edt(fg)
+
+    alpha = np.where(fg, 255.0, 0.0)
+    outer_aa = (dist_out > 0) & (dist_out <= 1.2)
+    alpha = np.where(outer_aa, np.clip((1.2 - dist_out) / 1.2 * 165.0, 0, 165), alpha)
+
+    eroded = ndimage.binary_erosion(fg, iterations=3)
+    rgb_out = rgb.copy()
+    if np.any(eroded):
+        _, nearest_idx = ndimage.distance_transform_edt(~eroded, return_indices=True)
+        inner_rgb = rgb[nearest_idx[0], nearest_idx[1]]
+        border_band = ((dist_in > 0) & (dist_in <= 1.6)) | outer_aa
+        if halo_mode == "dark":
+            contaminated = np.sum(inner_rgb - rgb, axis=2) > 35.0
+        else:
+            contaminated = np.sum(rgb - inner_rgb, axis=2) > 40.0
+        fix = border_band & contaminated
+        rgb_out[fix] = 0.25 * rgb[fix] + 0.75 * inner_rgb[fix]
+
+    out = np.dstack([np.clip(rgb_out, 0, 255), np.clip(alpha, 0, 255)]).astype(np.uint8)
+    return Image.fromarray(out, mode="RGBA")
+
+
 def extract_hero_mockup(src_path: Path) -> Image.Image:
     """Remove fundo externo + painel cinza arredondado + vãos inferiores do Hero preservando creme/branco interno."""
     arr = np.array(Image.open(src_path).convert("RGB"), dtype=np.float32)
@@ -108,67 +139,90 @@ def extract_hero_mockup(src_path: Path) -> Image.Image:
         (815, 345),
     ]
     fg = _c_connected_bg_removal(neutral_bg, extra_seed_points=seeds, min_fg_component=1000)
-    return _apply_clean_alpha_and_decontaminate(arr, fg)
+    return _apply_clean_alpha_and_decontaminate(arr, fg, halo_mode="bright")
 
 
-def extract_package_mockup(src_path: Path) -> Image.Image:
-    """Remove estúdio cinza, pedestal lateral/vãos e reflexo inferior mantendo livro, 5 fichas e 4 bônus intactos."""
+def extract_dark_bg_bonus(src_path: Path) -> Image.Image:
+    """Remove somente o fundo preto externo conectado às bordas, mantendo lombada escura e capa intactas."""
     arr = np.array(Image.open(src_path).convert("RGB"), dtype=np.float32)
-    h, w, _ = arr.shape
-    chroma = arr.max(axis=2) - arr.min(axis=2)
-    warmth = arr[:, :, 0] - arr[:, :, 2]
-    luma = arr.mean(axis=2)
-
-    gx = np.abs(np.diff(luma, axis=1, prepend=luma[:, :1]))
-    gy = np.abs(np.diff(luma, axis=0, prepend=luma[:1, :]))
-    grad = np.maximum(gx, gy)
-
-    neutral_studio = (warmth <= 2.5) & (chroma <= 18.0) & (luma >= 150.0) & (grad <= 18.0)
-
-    reflection_zone = np.zeros((h, w), dtype=bool)
-    reflection_zone[1962:, :] = (luma[1962:, :] >= 135.0) & (chroma[1962:, :] <= 36.0)
-
-    bg_candidate = neutral_studio | reflection_zone
-
-    # Sementes nos vãos fechados do pedestal/painel atrás entre os 4 livros e fichas laterais
-    seeds = [
-        (210, 1550),
-        (1860, 1550),
-        (640, 1550),
-        (640, 1680),
-        (1023, 1550),
-        (1023, 1680),
-        (1408, 1550),
-        (1408, 1680),
-        (1418, 950),
-        (1410, 1360),
-    ]
-    fg = _c_connected_bg_removal(bg_candidate, extra_seed_points=seeds, min_fg_component=2000)
-    return _apply_clean_alpha_and_decontaminate(arr, fg)
+    bg_candidate = arr.max(axis=2) <= 10.0
+    fg = _c_connected_bg_removal(bg_candidate, min_fg_component=5000)
+    return _apply_clean_alpha_and_decontaminate(arr, fg, halo_mode="dark")
 
 
-def _apply_clean_alpha_and_decontaminate(rgb: np.ndarray, fg: np.ndarray) -> Image.Image:
-    # Suavização subpixel de 1px na borda + descontaminação de halo claro externo
-    dist_out = ndimage.distance_transform_edt(~fg)
-    dist_in = ndimage.distance_transform_edt(fg)
+def _paste_with_soft_shadow(
+    canvas: Image.Image,
+    item: Image.Image,
+    x: int,
+    y: int,
+    blur_radius: float = 8.0,
+    shadow_alpha: float = 0.28,
+    offset_y: int = 8,
+) -> None:
+    """Cola camada RGBA com sombra projetada suave sobre o canvas transparente."""
+    alpha = item.getchannel("A")
+    shadow_a = alpha.point(lambda p: round(p * shadow_alpha))
+    shadow = Image.new("RGBA", item.size, (15, 23, 30, 0))
+    shadow.putalpha(shadow_a)
 
-    alpha = np.where(fg, 255.0, 0.0)
-    outer_aa = (dist_out > 0) & (dist_out <= 1.2)
-    alpha = np.where(outer_aa, np.clip((1.2 - dist_out) / 1.2 * 165.0, 0, 165), alpha)
+    pad = int(blur_radius * 3) + 4
+    padded = Image.new("RGBA", (item.width + pad * 2, item.height + pad * 2), (0, 0, 0, 0))
+    padded.paste(shadow, (pad, pad))
+    padded = padded.filter(ImageFilter.GaussianBlur(blur_radius))
+    canvas.alpha_composite(padded, (x - pad, y - pad + offset_y))
+    canvas.alpha_composite(item, (x, y))
 
-    # Descontamina bordas onde o pixel herdou luminosidade do fundo branco/cinza
-    eroded = ndimage.binary_erosion(fg, iterations=3)
-    rgb_out = rgb.copy()
-    if np.any(eroded):
-        _, nearest_idx = ndimage.distance_transform_edt(~eroded, return_indices=True)
-        inner_rgb = rgb[nearest_idx[0], nearest_idx[1]]
-        border_band = ((dist_in > 0) & (dist_in <= 1.6)) | outer_aa
-        too_bright = np.sum(rgb - inner_rgb, axis=2) > 40.0
-        fix = border_band & too_bright
-        rgb_out[fix] = 0.25 * rgb[fix] + 0.75 * inner_rgb[fix]
 
-    out = np.dstack([np.clip(rgb_out, 0, 255), np.clip(alpha, 0, 255)]).astype(np.uint8)
-    return Image.fromarray(out, mode="RGBA")
+def compose_package_mockup(
+    hero_rgba: Image.Image, bonus_rgbas: list[Image.Image], size: int = 900
+) -> Image.Image:
+    """Compõe produto principal em destaque no topo + 4 novos bônus separados na fileira frontal."""
+    canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+
+    # 1. Manual principal + 5 fichas atrás no topo/centro (sem sobrepor títulos dos bônus abaixo)
+    hero_tight = _crop_tight_rgba(hero_rgba)
+    hero_max_w = round(size * 0.80)
+    hero_max_h = round(size * 0.65)
+    hero_scale = min(hero_max_w / hero_tight.width, hero_max_h / hero_tight.height)
+    hero_w = max(1, round(hero_tight.width * hero_scale))
+    hero_h = max(1, round(hero_tight.height * hero_scale))
+    hero_resized = hero_tight.resize((hero_w, hero_h), Image.Resampling.LANCZOS)
+    hero_x = (size - hero_w) // 2
+    hero_y = round(size * 0.025)
+    _paste_with_soft_shadow(canvas, hero_resized, hero_x, hero_y, blur_radius=10.0, shadow_alpha=0.26, offset_y=10)
+
+    # 2. Quatro novos bônus distribuídos na fileira inferior com separação visível (~24px em 900px)
+    side_margin = round(size * 0.035)
+    gap = round(size * 0.026)
+    n = len(bonus_rgbas)
+    slot_max_w = (size - 2 * side_margin - (n - 1) * gap) // n
+    slot_max_h = round(size * 0.345)
+    bottom_y = size - round(size * 0.03)
+
+    prepared_bonuses: list[Image.Image] = []
+    for b_im in bonus_rgbas:
+        b_tight = _crop_tight_rgba(b_im)
+        b_scale = min(slot_max_w / b_tight.width, slot_max_h / b_tight.height)
+        bw = max(1, round(b_tight.width * b_scale))
+        bh = max(1, round(b_tight.height * b_scale))
+        prepared_bonuses.append(b_tight.resize((bw, bh), Image.Resampling.LANCZOS))
+
+    total_row_w = sum(im.width for im in prepared_bonuses) + gap * (n - 1)
+    cursor_x = (size - total_row_w) // 2
+    for b_resized in prepared_bonuses:
+        by = bottom_y - b_resized.height
+        _paste_with_soft_shadow(
+            canvas,
+            b_resized,
+            cursor_x,
+            by,
+            blur_radius=7.0,
+            shadow_alpha=0.34,
+            offset_y=6,
+        )
+        cursor_x += b_resized.width + gap
+
+    return canvas
 
 
 def build_qa_sheet(outputs: list[Path], qa_path: Path):
@@ -178,7 +232,6 @@ def build_qa_sheet(outputs: list[Path], qa_path: Path):
     rows = len(outputs)
     sheet = Image.new("RGB", (cols * cell_w, rows * cell_h), (255, 255, 255))
 
-    # Prepara tile xadrez 16x16
     checker = Image.new("RGB", (cell_w, cell_h), (235, 235, 235))
     cdraw = ImageDraw.Draw(checker)
     for y in range(0, cell_h, 16):
@@ -218,50 +271,62 @@ def main():
     OUT_IMAGES_DIR.mkdir(parents=True, exist_ok=True)
     generated: list[Path] = []
 
+    hero_rgba_src = extract_hero_mockup(SOURCES_DIR / "Vistoria de bolso_ guia visual-2.png")
+    bonus_sources = [
+        (
+            "01-bonus-antes-de-escolher-o-modelo.webp",
+            SOURCES_DIR / "01-bonus-antes-de-escolher-o-modelo-raw.jpg",
+        ),
+        (
+            "02-bonus-nao-seja-enrolado-na-oficina.webp",
+            SOURCES_DIR / "02-bonus-nao-seja-enrolado-na-oficina-raw.jpg",
+        ),
+        (
+            "03-bonus-comprei-e-deu-problema.webp",
+            SOURCES_DIR / "03-bonus-comprei-e-deu-problema-raw.jpg",
+        ),
+        (
+            "04-bonus-seguro-sem-surpresa.webp",
+            SOURCES_DIR / "04-bonus-seguro-sem-surpresa-raw.jpg",
+        ),
+    ]
+    extracted_bonuses = [extract_dark_bg_bonus(src) for _, src in bonus_sources]
+
+    # Remove eventuais arquivos antigos bonus-1..4.webp se ainda existirem
+    for old_idx in range(1, 7):
+        old_p = OUT_IMAGES_DIR / f"bonus-{old_idx}.webp"
+        if old_p.exists():
+            old_p.unlink()
+
     jobs = [
         (
             "hero-mockup.webp",
-            1000,
-            lambda: fit_on_square_rgba(
-                extract_hero_mockup(SOURCES_DIR / "Vistoria de bolso_ guia visual-2.png"),
-                1000,
-                pad_ratio=0.025,
-            ),
+            fit_on_square_rgba(hero_rgba_src, 1000, pad_ratio=0.025),
         ),
-        (
-            "package-mockup.webp",
-            800,
-            lambda: fit_on_square_rgba(
-                extract_package_mockup(SOURCES_DIR / "Gemini_Generated_Image_lgplqdlgplqdlgpl.jpeg"),
-                800,
-                pad_ratio=0.025,
-            ),
-        ),
-        (
-            "bonus-1.webp",
-            700,
-            lambda: fit_on_square_rgba(Image.open(SOURCES_DIR / "02-bonus-checklist.png"), 700, pad_ratio=0.03),
-        ),
-        (
-            "bonus-2.webp",
-            700,
-            lambda: fit_on_square_rgba(Image.open(SOURCES_DIR / "03-bonus-roteiro.png"), 700, pad_ratio=0.03),
-        ),
-        (
-            "bonus-3.webp",
-            700,
-            lambda: fit_on_square_rgba(Image.open(SOURCES_DIR / "04-bonus-profissional.png"), 700, pad_ratio=0.03),
-        ),
-        (
-            "bonus-4.webp",
-            700,
-            lambda: fit_on_square_rgba(Image.open(SOURCES_DIR / "05-bonus-editavel.png"), 700, pad_ratio=0.03),
-        ),
+        *[
+            (filename, fit_on_square_rgba(b_rgba, 1024, pad_ratio=0.025))
+            for (filename, _), b_rgba in zip(bonus_sources, extracted_bonuses)
+        ],
     ]
 
+    # Tenta compor package-mockup.webp em 900x900 (fallback para 800x800 se q>=75 estourar 120KB)
+    try:
+        pkg_900 = compose_package_mockup(hero_rgba_src, extracted_bonuses, size=900)
+        w, h, size, q = save_webp_respecting_quality(
+            pkg_900,
+            OUT_IMAGES_DIR / "package-mockup.webp",
+            max_bytes=MAX_BYTES,
+            min_quality=75,
+            allow_downscale=False,
+        )
+        pkg_canvas = pkg_900
+    except RuntimeError:
+        pkg_canvas = compose_package_mockup(hero_rgba_src, extracted_bonuses, size=800)
+
+    jobs.insert(1, ("package-mockup.webp", pkg_canvas))
+
     print("=== INVENTÁRIO DE MOCKUPS (WEBP RGBA < 122.880 bytes, quality >= 75) ===")
-    for filename, dim, builder in jobs:
-        canvas = builder()
+    for filename, canvas in jobs:
         dst = OUT_IMAGES_DIR / filename
         w, h, size, q = save_webp_respecting_quality(
             canvas,
@@ -270,7 +335,6 @@ def main():
             min_quality=75,
             allow_downscale=False,
         )
-        # Checagem real do alpha após decodificação
         with Image.open(dst) as check_im:
             rgba = np.array(check_im.convert("RGBA"))
             a = rgba[:, :, 3]

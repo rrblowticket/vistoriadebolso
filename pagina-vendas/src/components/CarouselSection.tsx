@@ -84,7 +84,7 @@ const CarouselSection = () => {
           alt={isClone ? "" : item.alt}
           width={900}
           height={1200}
-          loading={isClone ? "lazy" : "eager"}
+          loading="lazy"
           decoding="async"
           draggable={false}
           className="block h-[280px] w-[210px] object-contain sm:h-[400px] sm:w-[300px]"

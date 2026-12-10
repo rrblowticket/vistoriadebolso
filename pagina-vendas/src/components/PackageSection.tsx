@@ -52,15 +52,17 @@ const PackageSection = () => {
             {packageSection.cardSubtitle}
           </p>
 
-          <img
-            src={packageSection.mockupImage}
-            alt={packageSection.mockupAlt}
-            width={800}
-            height={800}
-            loading="lazy"
-            decoding="async"
-            className="mx-auto max-h-[380px] w-full object-contain drop-shadow-[0_14px_24px_rgba(21,33,38,0.28)]"
-          />
+          <div className="mx-auto aspect-square w-full max-w-[340px] sm:max-w-[380px]">
+            <img
+              src={packageSection.mockupImage}
+              alt={packageSection.mockupAlt}
+              width={900}
+              height={900}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(21,33,38,0.28)]"
+            />
+          </div>
 
           <ul className="divide-y divide-white/15">
             {packageSection.items.map((item) => (
