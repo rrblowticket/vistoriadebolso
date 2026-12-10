@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
 import salesPage from "@/config/sales-page.json";
 import { trackCroEvent } from "@/lib/analytics";
-import { isCampaignExpired } from "@/lib/campaign";
 import { CHECKOUT_LINKS, OFFER_PRICES, isExternalCheckoutUrl } from "@/lib/offer";
 
 type UpsellModalProps = {
@@ -20,7 +19,6 @@ function getNumericReais(formatted: string): number | null {
 const UpsellModal = ({ open, onClose, returnFocusTo }: UpsellModalProps) => {
   const { upsellModal } = salesPage;
   const [pendingSlotNotice, setPendingSlotNotice] = useState(false);
-  const [promoExpired, setPromoExpired] = useState(() => isCampaignExpired());
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const previousActiveRef = useRef<HTMLElement | null>(null);
@@ -33,12 +31,7 @@ const UpsellModal = ({ open, onClose, returnFocusTo }: UpsellModalProps) => {
 
     previousActiveRef.current =
       returnFocusTo ?? (document.activeElement as HTMLElement | null);
-    setPromoExpired(isCampaignExpired());
-    trackCroEvent("upsell_view", { promoActive: !isCampaignExpired() });
-
-    const timerId = window.setInterval(() => {
-      setPromoExpired(isCampaignExpired());
-    }, 1000);
+    trackCroEvent("upsell_view", { promoActive: true });
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -70,7 +63,6 @@ const UpsellModal = ({ open, onClose, returnFocusTo }: UpsellModalProps) => {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      window.clearInterval(timerId);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
       (returnFocusTo ?? previousActiveRef.current)?.focus?.();
@@ -79,10 +71,10 @@ const UpsellModal = ({ open, onClose, returnFocusTo }: UpsellModalProps) => {
 
   if (!open) return null;
 
-  const targetSlot = promoExpired ? "upsellCompleteFallback" : "upsellComplete";
-  const upsellUrl = promoExpired ? CHECKOUT_LINKS.complete : CHECKOUT_LINKS.upsellComplete;
+  const targetSlot = "upsellComplete";
+  const upsellUrl = CHECKOUT_LINKS.upsellComplete;
   const upsellIsExternal = isExternalCheckoutUrl(upsellUrl);
-  const activePrice = promoExpired ? OFFER_PRICES.completeCurrent : OFFER_PRICES.upsellComplete;
+  const activePrice = OFFER_PRICES.upsellComplete;
 
   const basicUrl = CHECKOUT_LINKS.basic;
   const basicIsExternal = isExternalCheckoutUrl(basicUrl);
@@ -90,7 +82,7 @@ const UpsellModal = ({ open, onClose, returnFocusTo }: UpsellModalProps) => {
   const regularNum = getNumericReais(OFFER_PRICES.completeCurrent);
   const promoNum = getNumericReais(OFFER_PRICES.upsellComplete);
   const savingsReais =
-    !promoExpired && regularNum !== null && promoNum !== null && regularNum > promoNum
+    regularNum !== null && promoNum !== null && regularNum > promoNum
       ? `R$ ${(regularNum - promoNum).toFixed(2).replace(".", ",")}`
       : null;
 
@@ -161,9 +153,7 @@ const UpsellModal = ({ open, onClose, returnFocusTo }: UpsellModalProps) => {
           )}
 
           <p className="mt-2.5 text-[13px] font-bold text-[#103F2E] sm:text-sm">
-            {promoExpired
-              ? "Condição promocional encerrada • Plano Completo em PDF de 58 páginas."
-              : upsellModal.sublabel}
+            {upsellModal.sublabel}
           </p>
 
           <p className="mt-1 text-xs font-medium text-[#4B5B53]">
@@ -178,17 +168,17 @@ const UpsellModal = ({ open, onClose, returnFocusTo }: UpsellModalProps) => {
             onClick={(event) => {
               trackCroEvent("upsell_accept", {
                 configured: upsellIsExternal,
-                slot: promoExpired ? "complete" : "upsellComplete",
+                slot: "upsellComplete",
               });
               if (!upsellIsExternal) {
                 event.preventDefault();
                 setPendingSlotNotice(true);
                 console.info(
-                  `[Vistoria de Bolso] Pendência de produção: configure checkoutLinks.${promoExpired ? "complete" : "upsellComplete"} em config/offer.json.`
+                  "[Vistoria de Bolso] Pendência de produção: configure checkoutLinks.upsellComplete em config/offer.json."
                 );
               }
             }}
-            data-checkout-slot={promoExpired ? "complete" : "upsellComplete"}
+            data-checkout-slot="upsellComplete"
             data-slot-mode={targetSlot}
             data-testid="upsell-accept-cta"
             className="pv-cta-btn mt-4 w-full text-[13px] sm:text-[15px]"
@@ -235,3 +225,4 @@ const UpsellModal = ({ open, onClose, returnFocusTo }: UpsellModalProps) => {
 };
 
 export default UpsellModal;
+

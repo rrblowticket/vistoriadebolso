@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Clock, X } from "lucide-react";
 import salesPage from "@/config/sales-page.json";
 import { trackCroEvent } from "@/lib/analytics";
-import { getOrStartExitDeadlineMs, isExitPromoExpired } from "@/lib/campaign";
+import { getOrStartExitDeadlineMs } from "@/lib/campaign";
 import { CHECKOUT_LINKS, OFFER_PRICES, isExternalCheckoutUrl } from "@/lib/offer";
 
 type ExitOfferModalProps = {
@@ -86,7 +86,6 @@ const ExitOfferModal = ({
       if (event.clientY > 0) return;
       if (!engagedRef.current) return;
       if (hasShownInSession() || blockedRef.current || openRef.current) return;
-      if (isExitPromoExpired()) return;
       markExitShownInSession();
       onOpen();
     };
@@ -163,15 +162,15 @@ const ExitOfferModal = ({
   const mins = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
   const secs = String(secondsLeft % 60).padStart(2, "0");
 
-  const activeSlot = expired ? "complete" : "exitComplete";
-  const exitUrl = expired ? CHECKOUT_LINKS.complete : CHECKOUT_LINKS.exitComplete;
+  const activeSlot = "exitComplete";
+  const exitUrl = CHECKOUT_LINKS.exitComplete;
   const exitIsExternal = isExternalCheckoutUrl(exitUrl);
-  const activePrice = expired ? OFFER_PRICES.completeCurrent : OFFER_PRICES.exitComplete;
+  const activePrice = OFFER_PRICES.exitComplete;
 
   const regularNum = getNumericReais(OFFER_PRICES.completeCurrent);
   const promoNum = getNumericReais(OFFER_PRICES.exitComplete);
   const savingsReais =
-    !expired && regularNum !== null && promoNum !== null && regularNum > promoNum
+    regularNum !== null && promoNum !== null && regularNum > promoNum
       ? `R$ ${(regularNum - promoNum).toFixed(2).replace(".", ",")}`
       : null;
 
@@ -224,7 +223,7 @@ const ExitOfferModal = ({
           <Clock className="h-4 w-4" aria-hidden="true" />
           <span>
             {expired
-              ? "Condição promocional expirada (00:00)"
+              ? "Oferta especial do Plano Completo"
               : `${exitOfferModal.timerLabel} ${mins}:${secs}`}
           </span>
         </div>
@@ -247,9 +246,7 @@ const ExitOfferModal = ({
           )}
 
           <p className="mt-2.5 text-xs font-bold text-[#103F2E] sm:text-[13px]">
-            {expired
-              ? "Condição promocional encerrada • PDF único de 58 páginas pelo valor regular"
-              : exitOfferModal.sublabel}
+            {exitOfferModal.sublabel}
           </p>
 
           <p className="mt-1 text-xs font-medium text-[#4B5B53]">
