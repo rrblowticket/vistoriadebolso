@@ -116,19 +116,22 @@ const UpsellModal = ({ open, onClose, returnFocusTo }: UpsellModalProps) => {
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        <p className="px-10 text-xs font-black uppercase tracking-[0.08em] text-[#B42318]">
-          {upsellModal.eyebrow}
+        <p className="mx-auto inline-block rounded-full bg-[#B42318] px-4 py-1.5 text-xs font-black uppercase tracking-[0.08em] text-white">
+          ⚠ Espera! Não feche essa janela ainda
         </p>
 
         <h2
           id="upsell-modal-title"
           className="mt-2 text-2xl font-black leading-[1.12] tracking-[-0.02em] text-[#152126] sm:text-[27px]"
         >
-          {upsellModal.titlePrefix} {activePrice}.
+          Por só <span className="text-[#B42318]">R$ 4,00 a mais</span>, leve{" "}
+          <span className="underline decoration-[#F4B544] decoration-4 underline-offset-4">TUDO</span>.
         </h2>
 
         <p className="mt-3 text-sm leading-relaxed text-[#4B5B53] sm:text-[15px]">
-          {upsellModal.description}
+          Você estava prestes a levar só o manual. Por menos que um cafezinho a
+          mais, desbloqueie os <strong>4 bônus</strong> que protegem você{" "}
+          <strong>antes, durante e depois</strong> da compra do carro.
         </p>
 
         <div
@@ -142,23 +145,33 @@ const UpsellModal = ({ open, onClose, returnFocusTo }: UpsellModalProps) => {
             {upsellModal.badge}
           </p>
 
-          <div className="mt-2 text-4xl font-black leading-none text-[#152126] sm:text-[44px]">
+          <p className="mt-2 text-base font-bold text-[#B42318] line-through">
+            de {OFFER_PRICES.completeOriginal || OFFER_PRICES.completeCurrent}
+          </p>
+          <div className="mt-1 text-5xl font-black leading-none text-[#152126] sm:text-[56px]">
             {activePrice}
           </div>
 
           {savingsReais && (
             <p className="mt-2 inline-block rounded-full bg-[#F4B544] px-3 py-1 text-xs font-black text-[#152126]">
-              Economia de {savingsReais} sobre o Completo de {OFFER_PRICES.completeCurrent}
+              🔥 Você economiza R$ 26,00 levando agora
             </p>
           )}
 
           <p className="mt-2.5 text-[13px] font-bold text-[#103F2E] sm:text-sm">
-            {upsellModal.sublabel}
+            Manual + 4 bônus em PDF único de 58 páginas
           </p>
 
           <p className="mt-1 text-xs font-medium text-[#4B5B53]">
-            {activePrice} {upsellModal.priceNote}
+            🔒 Pagamento seguro • Garantia de 30 dias • Acesso imediato
           </p>
+
+          <ul className="mx-auto mt-4 max-w-[320px] space-y-1.5 text-left text-[13px] font-bold text-[#103F2E] sm:text-sm">
+            <li>✅ Antes de Escolher o Modelo</li>
+            <li>✅ Não Seja Enrolado na Oficina</li>
+            <li>✅ Comprei e Deu Problema</li>
+            <li>✅ Seguro sem Surpresa</li>
+          </ul>
 
           <a
             href={upsellIsExternal ? upsellUrl : "#planos"}
@@ -181,16 +194,18 @@ const UpsellModal = ({ open, onClose, returnFocusTo }: UpsellModalProps) => {
             data-checkout-slot="upsellComplete"
             data-slot-mode={targetSlot}
             data-testid="upsell-accept-cta"
-            className="pv-cta-btn mt-4 w-full text-[13px] sm:text-[15px]"
+            className="pv-cta-btn mt-4 w-full animate-pulse text-[14px] shadow-[0_10px_24px_rgba(20,99,72,0.45)] sm:text-[16px]"
           >
             <span>
-              {upsellModal.acceptCtaPrefix} {activePrice}
+              SIM! QUERO TUDO POR {activePrice}
             </span>
             <ArrowRight className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
           </a>
         </div>
 
-        <p className="mt-5 text-[13px] font-semibold text-[#4B5B53]">{upsellModal.declineIntro}</p>
+        <p className="mt-5 text-[13px] font-semibold text-[#4B5B53]">
+          Não, prefiro ficar sem os bônus e correr o risco sozinho.
+        </p>
 
         <a
           href={basicIsExternal ? basicUrl : "#planos"}
