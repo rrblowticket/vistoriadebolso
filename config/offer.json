@@ -11,16 +11,16 @@
     "exitComplete": "https://pay.hotmart.com/P108892525N?off=z0i4qxac&checkoutMode=10"
   },
   "prices": {
-    "basicOriginal": "",
+    "basicOriginal": "R$ 27,90",
     "basicCurrent": "R$ 17,90",
     "basicNumeric": "17.90",
     "basicInstallments": "",
-    "basicSavings": "",
-    "completeOriginal": "",
+    "basicSavings": "R$ 10,00",
+    "completeOriginal": "R$ 47,90",
     "completeCurrent": "R$ 29,90",
     "completeNumeric": "29.90",
     "completeInstallments": "",
-    "completeSavings": "",
+    "completeSavings": "R$ 18,00",
     "upsellComplete": "R$ 21,90",
     "exitComplete": "R$ 21,90"
   },
