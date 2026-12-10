@@ -204,26 +204,30 @@ const ExitOfferModal = ({
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        <p className="px-10 text-xs font-black uppercase tracking-[0.08em] text-[#B42318]">
-          {exitOfferModal.eyebrow}
+        <p className="mx-auto inline-block rounded-full bg-[#B42318] px-4 py-1.5 text-xs font-black uppercase tracking-[0.08em] text-white">
+          ⚠ Espera! Antes de sair daqui
         </p>
 
         <h2
           id="exit-modal-title"
           className="mt-2 text-2xl font-black leading-[1.12] tracking-[-0.02em] text-[#152126] sm:text-[26px]"
         >
-          {exitOfferModal.titlePrefix} {activePrice}.
+          Você vai sair <span className="text-[#B42318]">sem os 4 bônus</span>{" "}
+          por causa de <span className="underline decoration-[#F4B544] decoration-4 underline-offset-4">R$ 4,00</span>?
         </h2>
 
         <p className="mt-3 text-sm leading-relaxed text-[#4B5B53] sm:text-[15px]">
-          {exitOfferModal.description}
+          Pensa bem: o carro usado que você quer pode esconder um prejuízo de{" "}
+          <strong>milhares de reais</strong>. Por menos que um cafezinho a mais
+          que o Básico, leve o manual <strong>e os 4 bônus</strong> que protegem
+          você antes, durante e depois da compra.
         </p>
 
         <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#FEF2F2] px-4 py-1.5 text-xs font-extrabold text-[#B42318]">
           <Clock className="h-4 w-4" aria-hidden="true" />
           <span>
             {expired
-              ? "Oferta especial do Plano Completo"
+              ? "🔥 Oferta especial do Plano Completo"
               : `${exitOfferModal.timerLabel} ${mins}:${secs}`}
           </span>
         </div>
@@ -235,23 +239,33 @@ const ExitOfferModal = ({
             backgroundColor: "var(--pv-mint, #E6EEE6)",
           }}
         >
-          <div className="text-4xl font-black leading-none text-[#152126] sm:text-[44px]">
+          <p className="text-base font-bold text-[#B42318] line-through">
+            de {OFFER_PRICES.completeOriginal || OFFER_PRICES.completeCurrent}
+          </p>
+          <div className="mt-1 text-5xl font-black leading-none text-[#152126] sm:text-[56px]">
             {activePrice}
           </div>
 
           {savingsReais && (
             <p className="mt-2 inline-block rounded-full bg-[#F4B544] px-3 py-1 text-xs font-black text-[#152126]">
-              Economia de {savingsReais} sobre o Completo de {OFFER_PRICES.completeCurrent}
+              🔥 Você economiza R$ 26,00 levando agora
             </p>
           )}
 
           <p className="mt-2.5 text-xs font-bold text-[#103F2E] sm:text-[13px]">
-            {exitOfferModal.sublabel}
+            Manual + 4 bônus em PDF único de 58 páginas
           </p>
 
           <p className="mt-1 text-xs font-medium text-[#4B5B53]">
-            {activePrice} {exitOfferModal.priceNote}
+            🔒 Pagamento seguro • Garantia de 30 dias • Acesso imediato
           </p>
+
+          <ul className="mx-auto mt-4 max-w-[320px] space-y-1.5 text-left text-[13px] font-bold text-[#103F2E] sm:text-sm">
+            <li>✅ Antes de Escolher o Modelo</li>
+            <li>✅ Não Seja Enrolado na Oficina</li>
+            <li>✅ Comprei e Deu Problema</li>
+            <li>✅ Seguro sem Surpresa</li>
+          </ul>
 
           <a
             href={exitIsExternal ? exitUrl : "#planos"}
@@ -270,10 +284,10 @@ const ExitOfferModal = ({
             }}
             data-checkout-slot={activeSlot}
             data-testid="exit-accept-cta"
-            className="pv-cta-btn mt-4 w-full text-[13px] sm:text-[15px]"
+            className="pv-cta-btn mt-4 w-full animate-pulse text-[14px] shadow-[0_10px_24px_rgba(20,99,72,0.45)] sm:text-[16px]"
           >
             <span>
-              {exitOfferModal.ctaPrefix} {activePrice}
+              SIM! QUERO TUDO POR {activePrice}
             </span>
             <ArrowRight className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
           </a>
@@ -290,7 +304,7 @@ const ExitOfferModal = ({
           onClick={() => handleCloseAction("dismiss_button")}
           className="mt-4 inline-flex min-h-[44px] items-center justify-center px-3 text-[13px] font-bold text-[#152126] underline underline-offset-4 hover:text-[#146348]"
         >
-          {exitOfferModal.dismissText}
+          Não, prefiro sair e correr o risco sozinho.
         </button>
       </div>
     </div>
