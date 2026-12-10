@@ -200,8 +200,11 @@ test("Zero legacy bonus/claim terms remain, single H1 exists, and no back-button
   assert.equal(salesPage.guarantee.badgeDays, "30 DIAS");
   assert.equal(salesPage.announcementBar.showDate, false);
   assert.ok(offer.campaign && typeof offer.campaign.painDurationMinutes === "number");
+  assert.ok(salesPage.packageSection.items.includes("Leia o material em PDF no celular ou no computador."));
+  assert.ok(salesPage.packageSection.items.includes("Sua compra tem garantia de 30 dias."));
 
   const forbidden = [
+    /consulta\s*digital/i,
     /checklist\s*preench[ií]vel/i,
     /roteiro\s*de\s*visita/i,
     /folha\s*para\s*(?:levar\s*ao\s*)?profissional/i,
