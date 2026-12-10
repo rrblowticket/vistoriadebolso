@@ -41,9 +41,11 @@ const BonusHub = ({
             <Gift className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h2 className="text-lg font-black text-slate-900">6 Bônus Exclusivos</h2>
+            <h2 className="text-lg font-black text-slate-900">
+              {bonuses.length} Bônus do Plano Completo
+            </h2>
             <p className="text-xs font-medium text-slate-500">
-              Toque em qualquer guia abaixo para abrir ou editar seu modelo de termo.
+              Toque em qualquer guia abaixo para consultar os pontos principais.
             </p>
           </div>
         </div>

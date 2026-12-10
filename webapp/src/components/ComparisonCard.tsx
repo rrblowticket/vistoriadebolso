@@ -92,13 +92,16 @@ const ComparisonCard = ({
             <button
               type="button"
               onClick={() => onZoomImage(card.imageOk, `Ficha #${card.id} — Original / OK`)}
-              className="group relative overflow-hidden rounded-lg border border-emerald-200 bg-white"
+              className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-emerald-200 bg-slate-100"
             >
               <img
                 src={card.imageOk}
                 alt={`Padrão original de ${card.title}`}
+                width={960}
+                height={720}
                 loading="lazy"
-                className="h-44 w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+                decoding="async"
+                className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.02]"
               />
               <span className="absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-slate-900/75 text-white">
                 <ZoomIn className="h-4 w-4" aria-hidden="true" />
@@ -141,13 +144,16 @@ const ComparisonCard = ({
             <button
               type="button"
               onClick={() => onZoomImage(card.imageDefect, `Ficha #${card.id} — Alerta / Defeito`)}
-              className="group relative overflow-hidden rounded-lg border border-red-200 bg-white"
+              className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-red-200 bg-slate-100"
             >
               <img
                 src={card.imageDefect}
                 alt={`Alerta de defeito de ${card.title}`}
+                width={960}
+                height={720}
                 loading="lazy"
-                className="h-44 w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+                decoding="async"
+                className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.02]"
               />
               <span className="absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-slate-900/75 text-white">
                 <ZoomIn className="h-4 w-4" aria-hidden="true" />

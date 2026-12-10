@@ -149,7 +149,7 @@ const App = () => {
               className="h-full transition-all duration-300"
               style={{
                 width: `${progressPct}%`,
-                backgroundColor: themeConfig.colors.ctaGreen,
+                backgroundColor: themeConfig.colors.accent,
               }}
             />
           </div>
