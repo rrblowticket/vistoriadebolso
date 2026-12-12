@@ -6,27 +6,27 @@
     "category": "Guia digital educativo para compra de carro usado"
   },
   "announcementBar": {
-    "prefix": "VISTORIA DE BOLSO • GUIA DIGITAL • GARANTIA DE 30 DIAS",
+    "prefix": "PREPARE-SE ANTES DE DAR O SINAL OU FAZER O PIX",
     "showDate": false
   },
   "hero": {
-    "badge": "Material digital • Garantia de 30 dias",
-    "headline": "VAI COMPRAR UM CARRO USADO? SAIBA O QUE OBSERVAR, TESTAR E PERGUNTAR ANTES DE FECHAR NEGÓCIO.",
-    "subheadline": "Um guia visual com 28 verificações para organizar a visita, testar funções acessíveis e registrar dúvidas antes de decidir.",
+    "badge": "GUIA VISUAL COM 28 VERIFICAÇÕES",
+    "headline": "VAI COMPRAR UM CARRO USADO? DESCUBRA SINAIS DE PROBLEMAS ANTES DE PAGAR.",
+    "subheadline": "Abra o Vistoria de Bolso no celular, compare as fotos do guia com o carro que está na sua frente e saiba o que observar, testar e perguntar, mesmo sem entender de mecânica.",
     "mockupImage": "/images/hero-mockup.webp",
     "mockupAlt": "Manual Vistoria de Bolso com fichas visuais de apoio à visita a um carro usado.",
-    "paragraph": "Chegue sabendo por onde começar. Consulte as orientações no celular e anote o que foi demonstrado, o que não funcionou e o que ainda precisa de avaliação.",
+    "paragraph": "Um carro pode parecer perfeito à primeira vista. Leve uma orientação prática para conferir os detalhes antes de decidir.",
     "checklist": [
-      "Manual visual com fotos, esquemas e orientações de uso.",
-      "28 verificações práticas para o comprador leigo, sem desmontagem.",
-      "Escolha somente o manual ou o plano completo com quatro bônus."
+      "28 verificações práticas para seguir durante a visita.",
+      "Fotos de referência para saber onde olhar e o que comparar.",
+      "Orientações simples para identificar sinais de atenção."
     ],
-    "ctaText": "QUERO CONHECER OS PLANOS",
-    "ctaSubtext": "Material digital disponível após a confirmação do pagamento."
+    "ctaText": "QUERO ME PREPARAR PARA A COMPRA",
+    "ctaSubtext": "Acesso digital • A partir de R$ 17,90 • Garantia de 30 dias"
   },
   "carousel": {
-    "title": "VEJA COMO O GUIA ORGANIZA AS VERIFICAÇÕES NA PRÁTICA",
-    "subtitle": "Deslize ou toque para ampliar. Exemplos adaptados do PDF, com orientação, observação e registro de dúvidas.",
+    "title": "VEJA COMO CONFERIR O CARRO USANDO O CELULAR",
+    "subtitle": "Abra o guia, localize a parte indicada no veículo e compare com as fotos de referência durante a própria visita. Toque para ampliar.",
     "items": [
       {
         "image": "/images/carousel/ficha-01.webp",
@@ -71,90 +71,86 @@
     ]
   },
   "features": {
-    "title": "UM GUIA VISUAL PARA USAR NA VISITA",
+    "title": "VOCÊ NÃO PRECISA ENTENDER DE CARRO. PRECISA SABER ONDE OLHAR.",
     "items": [
       {
         "icon": "eye",
-        "text": "Exemplos visuais — localize o assunto e saiba o que observar no carro."
+        "text": "Foto do que conferir — você vê a foto, olha para o carro e compara na hora, sem adivinhar onde está o problema."
       },
       {
         "icon": "layers",
-        "text": "Ordem de consulta — acompanhe a visita por etapas e evite esquecer verificações."
+        "text": "Passo a passo na visita — começa por fora, depois entra no carro e testa o básico, sem esquecer de nada importante."
       },
       {
         "icon": "smartphone",
-        "text": "Consulta no celular — leve o material digital para o encontro com o vendedor."
+        "text": "Tudo no seu celular — abre o guia na frente do vendedor e confere item por item, sem depender de ninguém."
       },
       {
         "icon": "check",
-        "text": "Instruções acessíveis — teste comandos disponíveis sem executar diagnóstico mecânico."
-      },
-      {
-        "icon": "clipboard",
-        "text": "Registro de dúvidas — descreva o que precisa ser esclarecido antes de decidir."
+        "text": "Sem mexer no carro — testa vidros, ar, luzes e comandos sem desmontar nada e sem entender de mecânica."
       }
     ]
   },
   "painTimer": {
-    "title": "VOCÊ SABERIA O QUE CONFERIR SE FOSSE VER UM CARRO USADO HOJE?",
-    "subtitle": "Confira os planos e a validade da condição especial do Completo.",
+    "title": "O PIOR MOMENTO PARA DESCOBRIR UM PROBLEMA NO CARRO É DEPOIS DE PAGAR.",
+    "subtitle": "Na empolgação da compra, detalhes importantes passam despercebidos. Confira enquanto você ainda pode escolher outro carro.",
     "initialMinutes": 15,
-    "ctaText": "QUERO ME PREPARAR PARA A VISITA"
+    "ctaText": "QUERO CONFERIR ANTES DE COMPRAR"
   },
   "idealForYou": {
-    "title": "ESTE GUIA É PARA VOCÊ QUE QUER",
+    "title": "EM QUAL DESSAS SITUAÇÕES VOCÊ ESTÁ?",
     "items": [
       {
-        "title": "COMPRAR O PRIMEIRO USADO",
-        "description": "Ter uma sequência de observação e perguntas, mesmo sem formação mecânica."
+        "title": "VAI COMPRAR SEU PRIMEIRO CARRO?",
+        "description": "Tenha uma orientação para saber por onde começar, mesmo sem experiência."
       },
       {
-        "title": "TROCAR DE CARRO COM CRITÉRIO",
-        "description": "Comparar o que foi anunciado com as informações e funções apresentadas na visita."
+        "title": "ESTÁ TROCANDO DE CARRO?",
+        "description": "Confira suas opções seguindo os mesmos critérios de avaliação."
       },
       {
-        "title": "LEMBRAR DOS COMANDOS",
-        "description": "Conferir vidros, travas, som e climatização, conforme os equipamentos do modelo."
+        "title": "ENCONTROU UM CARRO NA INTERNET?",
+        "description": "Saiba o que conferir pessoalmente além das fotos do anúncio."
       },
       {
-        "title": "REGISTRAR O QUE CHAMOU ATENÇÃO",
-        "description": "Anotar lado, região, comando ou mensagem para pedir um esclarecimento preciso."
+        "title": "VAI OLHAR O CARRO SOZINHO?",
+        "description": "Leve um roteiro visual para fazer uma primeira avaliação com calma."
       },
       {
-        "title": "SABER O QUE FICOU PENDENTE",
-        "description": "Separar o que conseguiu verificar daquilo que ainda precisa de informação."
+        "title": "TEM MEDO DE COMPRAR UMA DOR DE CABEÇA?",
+        "description": "Observe sinais que merecem atenção antes de assumir o compromisso."
       },
       {
-        "title": "CONVERSAR COM O PROFISSIONAL",
-        "description": "Levar dúvidas organizadas para a avaliação mecânica ou cautelar necessária."
+        "title": "ESTÁ QUASE FECHANDO NEGÓCIO?",
+        "description": "Faça uma última conferência antes de dar o sinal ou fazer o Pix."
       }
     ]
   },
   "packageSection": {
-    "title": "CONHEÇA O MATERIAL DO PLANO COMPLETO",
+    "title": "CONHEÇA O QUE VOCÊ VAI LEVAR PARA A SUA PRÓXIMA VISITA",
     "badge": "MANUAL + 4 BÔNUS EM PDF ÚNICO",
-    "cardTitle": "TUDO REUNIDO EM UM ÚNICO PDF COM ÍNDICE CLICÁVEL.",
-    "cardSubtitle": "No plano completo, você recebe o Vistoria de Bolso e mais quatro guias complementares organizados em um PDF de 58 páginas, com seções identificadas.",
+    "cardTitle": "28 VERIFICAÇÕES PRÁTICAS NO SEU CELULAR",
+    "cardSubtitle": "Um guia visual para ajudar você a observar, testar e perguntar antes de fechar negócio, mesmo sem experiência com carros. No Plano Completo, tudo vem reunido em um PDF de 58 páginas.",
     "mockupImage": "/images/package-mockup.webp",
     "mockupAlt": "Representação visual do PDF único de 58 páginas do Plano Completo com o manual Vistoria de Bolso e os quatro bônus.",
     "items": [
-      "Manual visual Vistoria de Bolso.",
-      "28 verificações práticas organizadas por etapa da visita.",
-      "Fotos, esquemas e orientações para o comprador leigo.",
-      "Observações e testes acessíveis, sem elevador ou desmontagem.",
+      "Manual visual Vistoria de Bolso, direto no celular.",
+      "28 verificações práticas, na ordem da visita.",
+      "Fotos de referência para comparar com o carro.",
+      "Sinais de atenção, sem elevador e sem desmontagem.",
       "Bônus 1: Antes de Escolher o Modelo — Pesquise o carro além da aparência.",
       "Bônus 2: Não Seja Enrolado na Oficina — Entenda a avaliação e o orçamento.",
       "Bônus 3: Comprei e Deu Problema — Seus primeiros passos.",
       "Bônus 4: Seguro sem Surpresa — Compare antes de contratar.",
-      "Arquivo único em PDF com 58 páginas, seções identificadas e índice clicável.",
-      "Leia o material em PDF no celular ou no computador.",
+      "Arquivo único em PDF com 58 páginas e índice clicável.",
+      "Encontre cada verificação rapidinho pelo índice.",
       "Sua compra tem garantia de 30 dias."
     ]
   },
   "bonusSection": {
     "eyebrow": "EXCLUSIVOS DO PLANO COMPLETO",
-    "title": "Além de olhar o carro, saiba o que pesquisar, esclarecer e comparar.",
-    "subtitle": "No plano completo, você recebe o Vistoria de Bolso e mais quatro guias para ajudar nas decisões antes e depois da compra. Tudo organizado em um único PDF, com seções identificadas e índice clicável.",
+    "title": "Sua preparação começa antes mesmo de sair de casa.",
+    "subtitle": "Além das 28 verificações, receba quatro materiais complementares para pesquisar, esclarecer dúvidas e comparar suas opções antes de decidir. Tudo em um único PDF, com índice clicável.",
     "badge": "4 BÔNUS INCLUÍDOS NO COMPLETO",
     "footerNote": "Os quatro bônus já estão dentro do PDF do plano completo. Você encontra cada guia em sua própria seção, sem precisar baixar vários arquivos.",
     "items": [
@@ -163,7 +159,7 @@
         "label": "BÔNUS 1",
         "title": "Antes de Escolher o Modelo",
         "subtitle": "Pesquise o carro além da aparência.",
-        "description": "Gostou de um carro? Aprenda a pesquisar a versão exata, a manutenção prevista, a disponibilidade de peças e os recalls antes de investir tempo em visitas.",
+        "description": "Gostou de um carro? Descubra o que pesquisar sobre a versão exata, manutenção, peças e recalls antes de perder tempo com uma visita.",
         "highlight": "Chegue à visita sabendo quais dúvidas esclarecer.",
         "value": "",
         "image": "/images/01-bonus-antes-de-escolher-o-modelo.webp",
@@ -174,8 +170,8 @@
         "label": "BÔNUS 2",
         "title": "Não Seja Enrolado na Oficina",
         "subtitle": "Entenda a avaliação e o orçamento.",
-        "description": "Saiba como contratar uma avaliação pré-compra, pedir explicações sobre as recomendações e conferir peças, mão de obra e serviços antes de autorizar despesas.",
-        "highlight": "Converse com o profissional com mais informação.",
+        "description": "Chegue à oficina sabendo o que perguntar: como contratar a avaliação, pedir explicações e conferir peças e mão de obra antes de autorizar qualquer gasto.",
+        "highlight": "Converse com o profissional com mais preparação.",
         "value": "",
         "image": "/images/02-bonus-nao-seja-enrolado-na-oficina.webp",
         "alt": "Bônus 2: Não Seja Enrolado na Oficina, do Vistoria de Bolso."
@@ -184,9 +180,9 @@
         "number": 3,
         "label": "BÔNUS 3",
         "title": "Comprei e Deu Problema",
-        "subtitle": "Seus primeiros passos.",
-        "description": "Entenda como registrar uma ocorrência, comunicar o vendedor e organizar os documentos para buscar atendimento. Conheça as diferenças entre comprar de uma loja e de um particular.",
-        "highlight": "Saiba por onde começar se surgir um problema.",
+        "subtitle": "Seus primeiros passos se der problema.",
+        "description": "Se algo aparecer depois da compra, saiba como registrar a ocorrência, falar com o vendedor e organizar os documentos para buscar atendimento.",
+        "highlight": "Saiba por onde começar, sem desespero.",
         "value": "",
         "image": "/images/03-bonus-comprei-e-deu-problema.webp",
         "alt": "Bônus 3: Comprei e Deu Problema, do Vistoria de Bolso."
@@ -196,8 +192,8 @@
         "label": "BÔNUS 4",
         "title": "Seguro sem Surpresa",
         "subtitle": "Compare antes de contratar.",
-        "description": "Aprenda o que conferir nas propostas: coberturas, limites, franquias, assistência e exclusões. Faça perguntas que ajudam a entender o que está sendo oferecido.",
-        "highlight": "Compare as condições, além do preço da parcela.",
+        "description": "Veja o que conferir nas propostas de seguro: coberturas, limites, franquias, assistência e exclusões, para não olhar só o preço da parcela.",
+        "highlight": "Compare as condições, além do preço.",
         "value": "",
         "image": "/images/04-bonus-seguro-sem-surpresa.webp",
         "alt": "Bônus 4: Seguro sem Surpresa, do Vistoria de Bolso."
@@ -206,24 +202,24 @@
   },
   "pricing": {
     "urgencyBadge": "DOIS PLANOS PARA ESCOLHER",
-    "title": "ESCOLHA COMO QUER SE PREPARAR PARA A COMPRA",
+    "title": "ANTES DE INVESTIR MILHARES EM UM CARRO, PREPARE-SE PARA A COMPRA.",
     "basic": {
       "name": "PLANO BÁSICO",
-      "subtitle": "O manual visual para acompanhar a visita, observar o carro e registrar o que precisa ser esclarecido.",
+      "subtitle": "Para quem quer saber o que conferir durante a visita ao carro.",
       "items": [
-        "Manual visual Vistoria de Bolso.",
         "28 verificações práticas.",
-        "Fotos e orientações para o comprador leigo.",
-        "Garantia de 30 dias."
+        "Fotografias de referência.",
+        "Orientações em linguagem simples.",
+        "Consulta pelo celular durante a visita."
       ],
       "exclusionNote": "Não inclui os quatro bônus.",
-      "ctaText": "QUERO SOMENTE O MANUAL"
+      "ctaText": "QUERO O GUIA BÁSICO"
     },
     "complete": {
       "badgeTop": "PLANO COMPLETO",
       "urgencyBadge": "MANUAL + 4 GUIAS EM PDF ÚNICO",
       "name": "PLANO COMPLETO",
-      "subtitle": "O manual visual e os quatro guias complementares, reunidos em um único PDF para consultar durante sua jornada de compra.",
+      "subtitle": "Para quem quer pesquisar, conferir e comparar antes de fechar negócio. Por apenas R$ 12,00 a mais, leve também os quatro bônus.",
       "mockupImage": "/images/package-mockup.webp",
       "mockupAlt": "Representação visual do manual Vistoria de Bolso e dos quatro bônus reunidos no PDF único do Plano Completo.",
       "highlightPill": "EXCLUSIVO: INCLUI OS 4 BÔNUS",
@@ -235,7 +231,7 @@
         "Bônus 4: Seguro sem Surpresa.",
         "Material completo com 58 páginas e índice clicável."
       ],
-      "ctaText": "QUERO O MANUAL + 4 BÔNUS",
+      "ctaText": "QUERO O KIT COMPLETO",
       "supportText": "Um único PDF com o manual e os quatro bônus incluídos."
     },
     "comparisonTitle": "Compare o que acompanha cada plano",
@@ -284,53 +280,53 @@
       }
     ],
     "callout": {
-      "title": "OBSERVE COM CRITÉRIO. VOLTE COM SUAS DÚVIDAS ORGANIZADAS.",
-      "description": "O material ajuda a observar, pesquisar e organizar dúvidas. Consulta de histórico, cautelar e avaliação mecânica são serviços separados."
+      "title": "ANTES DE FAZER O PIX, FAÇA UMA ÚLTIMA CONFERÊNCIA.",
+      "description": "O melhor momento para descobrir um sinal de problema é enquanto você ainda pode escolher outro carro. Consulta de histórico, cautelar e avaliação mecânica são serviços separados."
     },
     "securityFooter": "Material digital em PDF • Garantia de 30 dias nos dois planos"
   },
   "guarantee": {
     "badgeDays": "30 DIAS",
-    "title": "VOCÊ TEM 30 DIAS PARA AVALIAR O MATERIAL",
-    "introBold": "Conheça o guia e veja se ele atende à sua necessidade.",
-    "introText": "Durante os 30 dias após a compra, você pode solicitar o reembolso se:",
+    "title": "VOCÊ TEM 30 DIAS PARA CONHECER E AVALIAR O MATERIAL",
+    "introBold": "Acesse o Vistoria de Bolso e conheça o guia com calma.",
+    "introText": "Explore as fotos e as 28 verificações. Se entender que o material não atende às suas expectativas, você pode solicitar o reembolso dentro de 30 dias, conforme as condições da garantia:",
     "bullets": [
-      "O conteúdo não atender ao que você esperava.",
-      "O formato do material não for adequado para você.",
-      "Você decidir não continuar com a compra."
+      "30 dias para avaliar o conteúdo.",
+      "Tempo para conhecer o funcionamento do guia.",
+      "Solicitação de reembolso dentro do prazo informado."
     ],
-    "closing": "Solicite o reembolso pela plataforma de compra dentro do prazo de 30 dias. A garantia se refere ao material digital, não à condição do carro escolhido."
+    "closing": "A solicitação é feita pela plataforma de compra, dentro do prazo de 30 dias. A garantia se refere ao material digital, não à condição do carro escolhido."
   },
   "faq": {
     "title": "PERGUNTAS FREQUENTES",
     "items": [
       {
-        "question": "Quais bônus estão incluídos no plano completo?",
-        "answer": "Você recebe quatro guias: Antes de Escolher o Modelo, Não Seja Enrolado na Oficina, Comprei e Deu Problema e Seguro sem Surpresa."
+        "question": "Não entendo de mecânica. Vou conseguir usar?",
+        "answer": "Sim. O guia usa linguagem simples, fotos de referência e orientações práticas para você acompanhar as verificações durante a visita, sem elevador e sem desmontar nada."
+      },
+      {
+        "question": "Como uso o guia na hora de olhar o carro?",
+        "answer": "Abra o material no celular, localize a parte indicada no veículo e compare o que você está vendo com as fotografias e orientações do guia."
+      },
+      {
+        "question": "O Plano Básico também inclui os bônus?",
+        "answer": "Não. O Básico inclui somente o manual visual com as 28 verificações. Os quatro bônus são exclusivos do Plano Completo."
       },
       {
         "question": "Preciso baixar os bônus separadamente?",
-        "answer": "Não. Os quatro bônus já estão incorporados ao PDF do plano completo, depois do manual principal. O arquivo tem 58 páginas, seções identificadas e índice clicável."
+        "answer": "Não. No Plano Completo, os quatro bônus já estão dentro do mesmo PDF de 58 páginas, cada um na sua seção, com índice clicável."
       },
       {
-        "question": "O plano básico também inclui os bônus?",
-        "answer": "O plano básico inclui somente o manual visual Vistoria de Bolso. Os quatro bônus são exclusivos do plano completo."
+        "question": "Vou receber livro físico?",
+        "answer": "Não. O material é digital, em PDF, para ler no celular ou no computador. As imagens das capas são representações do conteúdo."
       },
       {
-        "question": "Vou receber livros físicos?",
-        "answer": "Não. O material é digital, em PDF. As imagens das capas são representações dos conteúdos incluídos."
+        "question": "O guia substitui um mecânico ou uma vistoria cautelar?",
+        "answer": "Não. Ele ajuda na avaliação preliminar e a identificar sinais que merecem atenção. Diagnóstico e avaliação técnica continuam com profissionais."
       },
       {
-        "question": "O material substitui uma avaliação profissional?",
-        "answer": "Não. O material ajuda você a observar, pesquisar e organizar dúvidas. Diagnósticos e avaliações técnicas precisam ser realizados por profissionais. As orientações sobre direitos e seguros dependem das circunstâncias e condições aplicáveis."
-      },
-      {
-        "question": "Preciso entender de mecânica para usar?",
-        "answer": "Não. O guia orienta observações e testes acessíveis ao comprador leigo, sem elevador ou desmontagem. Diagnósticos e inspeções especializadas continuam com profissionais."
-      },
-      {
-        "question": "Como recebo acesso e qual é a garantia?",
-        "answer": "Após a confirmação do pagamento, siga as instruções da plataforma de compra para acessar o PDF digital. Você tem 30 dias após a compra para solicitar reembolso."
+        "question": "Como recebo o material e qual é a garantia?",
+        "answer": "Após a confirmação do pagamento, siga as instruções da plataforma de compra para acessar o PDF. Você tem 30 dias para avaliar o material e solicitar reembolso conforme as condições da garantia."
       }
     ]
   },

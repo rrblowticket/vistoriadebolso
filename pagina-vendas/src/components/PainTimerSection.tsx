@@ -66,7 +66,7 @@ const PainTimerSection = () => {
 
         <p className="text-lg font-bold text-[#152126]/90 sm:text-xl lg:text-2xl">
           {promoExpired
-            ? "São 28 verificações práticas, com fotos, para você saber onde olhar, o que testar e o que anotar antes de decidir."
+            ? "Confira os detalhes enquanto você ainda pode escolher outro carro: são 28 verificações práticas, com fotos, para saber onde olhar e o que perguntar."
             : painTimer.subtitle}
         </p>
 
