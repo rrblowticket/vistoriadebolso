@@ -11,8 +11,7 @@ type CarouselItem = {
 const CarouselSection = () => {
   const { carousel } = salesPage;
   const items: CarouselItem[] = carousel.items;
-  const rowA = items.slice(0, Math.ceil(items.length / 2));
-  const rowB = items.slice(Math.ceil(items.length / 2));
+  const rowA = items;
 
   const [zoomed, setZoomed] = useState<CarouselItem | null>(null);
   const [userPaused, setUserPaused] = useState(false);
@@ -160,7 +159,6 @@ const CarouselSection = () => {
 
       <div className="space-y-4">
         {renderTrack(rowA, "pv-marquee-track-right", "rowA")}
-        {rowB.length > 0 && renderTrack(rowB, "pv-marquee-track-left", "rowB")}
       </div>
 
       {zoomed && (
