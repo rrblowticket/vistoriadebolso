@@ -13,7 +13,7 @@
     "badge": "GUIA VISUAL COM 28 VERIFICAÇÕES",
     "headline": "VAI COMPRAR UM CARRO USADO? DESCUBRA SINAIS DE PROBLEMAS ANTES DE PAGAR.",
     "subheadline": "Abra o Carro Usado Sem Cilada no celular, compare as fotos do guia com o carro que está na sua frente e saiba o que observar, testar e perguntar, mesmo sem entender de mecânica.",
-    "mockupImage": "/images/hero-mockup.webp",
+    "mockupImage": "/images/hero-mockup.svg",
     "mockupAlt": "Manual Carro Usado Sem Cilada com fichas visuais de apoio à visita a um carro usado.",
     "paragraph": "Um carro pode parecer perfeito à primeira vista. Leve uma orientação prática para conferir os detalhes antes de decidir.",
     "checklist": [
@@ -131,7 +131,7 @@
     "badge": "MANUAL + 4 BÔNUS EM PDF ÚNICO",
     "cardTitle": "28 VERIFICAÇÕES PRÁTICAS NO SEU CELULAR",
     "cardSubtitle": "Um guia visual para ajudar você a observar, testar e perguntar antes de fechar negócio, mesmo sem experiência com carros. No Plano Completo, tudo vem reunido em um PDF de 58 páginas.",
-    "mockupImage": "/images/package-mockup.webp",
+    "mockupImage": "/images/package-mockup.svg",
     "mockupAlt": "Representação visual do PDF único de 58 páginas do Plano Completo com o manual Carro Usado Sem Cilada e os quatro bônus.",
     "items": [
       "Manual visual Carro Usado Sem Cilada, direto no celular.",
@@ -162,7 +162,7 @@
         "description": "Gostou de um carro? Descubra o que pesquisar sobre a versão exata, manutenção, peças e recalls antes de perder tempo com uma visita.",
         "highlight": "Chegue à visita sabendo quais dúvidas esclarecer.",
         "value": "",
-        "image": "/images/01-bonus-antes-de-escolher-o-modelo.webp",
+        "image": "/images/01-bonus-antes-de-escolher-o-modelo.svg",
         "alt": "Bônus 1: Antes de Escolher o Modelo, do Carro Usado Sem Cilada."
       },
       {
@@ -173,7 +173,7 @@
         "description": "Chegue à oficina sabendo o que perguntar: como contratar a avaliação, pedir explicações e conferir peças e mão de obra antes de autorizar qualquer gasto.",
         "highlight": "Converse com o profissional com mais preparação.",
         "value": "",
-        "image": "/images/02-bonus-nao-seja-enrolado-na-oficina.webp",
+        "image": "/images/02-bonus-nao-seja-enrolado-na-oficina.svg",
         "alt": "Bônus 2: Não Seja Enrolado na Oficina, do Carro Usado Sem Cilada."
       },
       {
@@ -184,7 +184,7 @@
         "description": "Se algo aparecer depois da compra, saiba como registrar a ocorrência, falar com o vendedor e organizar os documentos para buscar atendimento.",
         "highlight": "Saiba por onde começar, sem desespero.",
         "value": "",
-        "image": "/images/03-bonus-comprei-e-deu-problema.webp",
+        "image": "/images/03-bonus-comprei-e-deu-problema.svg",
         "alt": "Bônus 3: Comprei e Deu Problema, do Carro Usado Sem Cilada."
       },
       {
@@ -195,7 +195,7 @@
         "description": "Veja o que conferir nas propostas de seguro: coberturas, limites, franquias, assistência e exclusões, para não olhar só o preço da parcela.",
         "highlight": "Compare as condições, além do preço.",
         "value": "",
-        "image": "/images/04-bonus-seguro-sem-surpresa.webp",
+        "image": "/images/04-bonus-seguro-sem-surpresa.svg",
         "alt": "Bônus 4: Seguro sem Surpresa, do Carro Usado Sem Cilada."
       }
     ]
@@ -220,7 +220,7 @@
       "urgencyBadge": "MANUAL + 4 GUIAS EM PDF ÚNICO",
       "name": "PLANO COMPLETO",
       "subtitle": "Para quem quer pesquisar, conferir e comparar antes de fechar negócio. Por apenas R$ 12,00 a mais, leve também os quatro bônus.",
-      "mockupImage": "/images/package-mockup.webp",
+      "mockupImage": "/images/package-mockup.svg",
       "mockupAlt": "Representação visual do manual Carro Usado Sem Cilada e dos quatro bônus reunidos no PDF único do Plano Completo.",
       "highlightPill": "EXCLUSIVO: INCLUI OS 4 BÔNUS",
       "items": [
