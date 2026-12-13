@@ -187,7 +187,7 @@ const UpsellModal = ({ open, onClose, returnFocusTo }: UpsellModalProps) => {
                 event.preventDefault();
                 setPendingSlotNotice(true);
                 console.info(
-                  "[Vistoria de Bolso] Pendência de produção: configure checkoutLinks.upsellComplete em config/offer.json."
+                  "[Carro Usado Sem Cilada] Pendência de produção: configure checkoutLinks.upsellComplete em config/offer.json."
                 );
               }
             }}
@@ -218,7 +218,7 @@ const UpsellModal = ({ open, onClose, returnFocusTo }: UpsellModalProps) => {
               event.preventDefault();
               setPendingSlotNotice(true);
               console.info(
-                "[Vistoria de Bolso] Pendência de produção: configure checkoutLinks.basic em config/offer.json."
+                "[Carro Usado Sem Cilada] Pendência de produção: configure checkoutLinks.basic em config/offer.json."
               );
             }
           }}

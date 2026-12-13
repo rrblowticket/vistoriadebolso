@@ -278,7 +278,7 @@ const ExitOfferModal = ({
                 event.preventDefault();
                 setPendingNotice(true);
                 console.info(
-                  `[Vistoria de Bolso] Pendência de produção: configure checkoutLinks.${activeSlot} em config/offer.json.`
+                  `[Carro Usado Sem Cilada] Pendência de produção: configure checkoutLinks.${activeSlot} em config/offer.json.`
                 );
               }
             }}

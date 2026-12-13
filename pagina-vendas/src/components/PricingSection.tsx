@@ -286,7 +286,7 @@ const PricingSection = ({ onSelectBasic }: PricingSectionProps) => {
                     event.preventDefault();
                     setCheckoutPendingNotice(true);
                     console.info(
-                      "[Vistoria de Bolso] Pendência de produção: configure checkoutLinks.complete em config/offer.json."
+                      "[Carro Usado Sem Cilada] Pendência de produção: configure checkoutLinks.complete em config/offer.json."
                     );
                   }
                 }}
