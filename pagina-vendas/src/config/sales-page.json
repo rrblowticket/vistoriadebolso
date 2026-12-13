@@ -1,8 +1,8 @@
 {
   "seo": {
-    "title": "Vistoria de Bolso | Guia para comprar carro usado",
+    "title": "Carro Usado Sem Cilada | Guia para comprar carro usado",
     "description": "Saiba o que observar na visita a um carro usado. Guia visual com 28 verificações para o comprador leigo. Plano Básico ou Plano Completo de 58 páginas com 4 bônus. Garantia de 30 dias.",
-    "brandName": "Vistoria de Bolso",
+    "brandName": "Carro Usado Sem Cilada",
     "category": "Guia digital educativo para compra de carro usado"
   },
   "announcementBar": {
@@ -12,9 +12,9 @@
   "hero": {
     "badge": "GUIA VISUAL COM 28 VERIFICAÇÕES",
     "headline": "VAI COMPRAR UM CARRO USADO? DESCUBRA SINAIS DE PROBLEMAS ANTES DE PAGAR.",
-    "subheadline": "Abra o Vistoria de Bolso no celular, compare as fotos do guia com o carro que está na sua frente e saiba o que observar, testar e perguntar, mesmo sem entender de mecânica.",
+    "subheadline": "Abra o Carro Usado Sem Cilada no celular, compare as fotos do guia com o carro que está na sua frente e saiba o que observar, testar e perguntar, mesmo sem entender de mecânica.",
     "mockupImage": "/images/hero-mockup.webp",
-    "mockupAlt": "Manual Vistoria de Bolso com fichas visuais de apoio à visita a um carro usado.",
+    "mockupAlt": "Manual Carro Usado Sem Cilada com fichas visuais de apoio à visita a um carro usado.",
     "paragraph": "Um carro pode parecer perfeito à primeira vista. Leve uma orientação prática para conferir os detalhes antes de decidir.",
     "checklist": [
       "28 verificações práticas para seguir durante a visita.",
@@ -132,9 +132,9 @@
     "cardTitle": "28 VERIFICAÇÕES PRÁTICAS NO SEU CELULAR",
     "cardSubtitle": "Um guia visual para ajudar você a observar, testar e perguntar antes de fechar negócio, mesmo sem experiência com carros. No Plano Completo, tudo vem reunido em um PDF de 58 páginas.",
     "mockupImage": "/images/package-mockup.webp",
-    "mockupAlt": "Representação visual do PDF único de 58 páginas do Plano Completo com o manual Vistoria de Bolso e os quatro bônus.",
+    "mockupAlt": "Representação visual do PDF único de 58 páginas do Plano Completo com o manual Carro Usado Sem Cilada e os quatro bônus.",
     "items": [
-      "Manual visual Vistoria de Bolso, direto no celular.",
+      "Manual visual Carro Usado Sem Cilada, direto no celular.",
       "28 verificações práticas, na ordem da visita.",
       "Fotos de referência para comparar com o carro.",
       "Sinais de atenção, sem elevador e sem desmontagem.",
@@ -163,7 +163,7 @@
         "highlight": "Chegue à visita sabendo quais dúvidas esclarecer.",
         "value": "",
         "image": "/images/01-bonus-antes-de-escolher-o-modelo.webp",
-        "alt": "Bônus 1: Antes de Escolher o Modelo, do Vistoria de Bolso."
+        "alt": "Bônus 1: Antes de Escolher o Modelo, do Carro Usado Sem Cilada."
       },
       {
         "number": 2,
@@ -174,7 +174,7 @@
         "highlight": "Converse com o profissional com mais preparação.",
         "value": "",
         "image": "/images/02-bonus-nao-seja-enrolado-na-oficina.webp",
-        "alt": "Bônus 2: Não Seja Enrolado na Oficina, do Vistoria de Bolso."
+        "alt": "Bônus 2: Não Seja Enrolado na Oficina, do Carro Usado Sem Cilada."
       },
       {
         "number": 3,
@@ -185,7 +185,7 @@
         "highlight": "Saiba por onde começar, sem desespero.",
         "value": "",
         "image": "/images/03-bonus-comprei-e-deu-problema.webp",
-        "alt": "Bônus 3: Comprei e Deu Problema, do Vistoria de Bolso."
+        "alt": "Bônus 3: Comprei e Deu Problema, do Carro Usado Sem Cilada."
       },
       {
         "number": 4,
@@ -196,7 +196,7 @@
         "highlight": "Compare as condições, além do preço.",
         "value": "",
         "image": "/images/04-bonus-seguro-sem-surpresa.webp",
-        "alt": "Bônus 4: Seguro sem Surpresa, do Vistoria de Bolso."
+        "alt": "Bônus 4: Seguro sem Surpresa, do Carro Usado Sem Cilada."
       }
     ]
   },
@@ -221,7 +221,7 @@
       "name": "PLANO COMPLETO",
       "subtitle": "Para quem quer pesquisar, conferir e comparar antes de fechar negócio. Por apenas R$ 12,00 a mais, leve também os quatro bônus.",
       "mockupImage": "/images/package-mockup.webp",
-      "mockupAlt": "Representação visual do manual Vistoria de Bolso e dos quatro bônus reunidos no PDF único do Plano Completo.",
+      "mockupAlt": "Representação visual do manual Carro Usado Sem Cilada e dos quatro bônus reunidos no PDF único do Plano Completo.",
       "highlightPill": "EXCLUSIVO: INCLUI OS 4 BÔNUS",
       "items": [
         "Tudo do plano básico.",
@@ -237,7 +237,7 @@
     "comparisonTitle": "Compare o que acompanha cada plano",
     "comparisonRows": [
       {
-        "feature": "Manual visual Vistoria de Bolso (28 verificações)",
+        "feature": "Manual visual Carro Usado Sem Cilada (28 verificações)",
         "basic": "Incluído",
         "complete": "Incluído",
         "exclusiveComplete": false
@@ -288,7 +288,7 @@
   "guarantee": {
     "badgeDays": "30 DIAS",
     "title": "VOCÊ TEM 30 DIAS PARA CONHECER E AVALIAR O MATERIAL",
-    "introBold": "Acesse o Vistoria de Bolso e conheça o guia com calma.",
+    "introBold": "Acesse o Carro Usado Sem Cilada e conheça o guia com calma.",
     "introText": "Explore as fotos e as 28 verificações. Se entender que o material não atende às suas expectativas, você pode solicitar o reembolso dentro de 30 dias, conforme as condições da garantia:",
     "bullets": [
       "30 dias para avaliar o conteúdo.",
@@ -331,13 +331,13 @@
     ]
   },
   "footer": {
-    "copyright": "© Vistoria de Bolso. Todos os direitos reservados.",
+    "copyright": "© Carro Usado Sem Cilada. Todos os direitos reservados.",
     "disclaimer": "Material educativo digital para organizar observações e perguntas na compra de carro usado. Não substitui avaliação profissional e não garante ausência de defeitos ou fraudes. Este site não é afiliado ao Facebook ou à Meta. Consulte a identificação do produtor, o suporte e as condições de compra no checkout."
   },
   "upsellModal": {
     "eyebrow": "Antes de seguir somente com o manual",
     "titlePrefix": "Leve o plano completo por",
-    "description": "Receba o Vistoria de Bolso e os quatro bônus: pesquisa do modelo, orientação para a oficina, primeiros passos se aparecer um problema e comparação de seguros.",
+    "description": "Receba o Carro Usado Sem Cilada e os quatro bônus: pesquisa do modelo, orientação para a oficina, primeiros passos se aparecer um problema e comparação de seguros.",
     "badge": "MANUAL + 4 BÔNUS EM PDF ÚNICO",
     "sublabel": "Tudo reunido em um único PDF de 58 páginas.",
     "priceNote": "é o preço total dessa oferta, sem acréscimo pelos bônus.",
@@ -348,7 +348,7 @@
   "exitOfferModal": {
     "eyebrow": "Uma condição para você avaliar",
     "titlePrefix": "Leve o plano completo por",
-    "description": "Receba o Vistoria de Bolso e os quatro bônus: pesquisa do modelo, orientação para a oficina, primeiros passos se aparecer um problema e comparação de seguros.",
+    "description": "Receba o Carro Usado Sem Cilada e os quatro bônus: pesquisa do modelo, orientação para a oficina, primeiros passos se aparecer um problema e comparação de seguros.",
     "timerLabel": "Condição válida por",
     "initialSeconds": 300,
     "ctaPrefix": "QUERO O COMPLETO POR",
@@ -357,7 +357,7 @@
     "dismissText": "Não quero esta oferta. Continuar na página."
   },
   "scrollNudge": {
-    "defaultTitle": "Vistoria de Bolso",
+    "defaultTitle": "Carro Usado Sem Cilada",
     "endTitle": "Escolha o seu plano",
     "defaultSubtitle": "Básico R$ 17,90 • Completo R$ 29,90",
     "endSubtitle": "Material em PDF • Garantia de 30 dias",
