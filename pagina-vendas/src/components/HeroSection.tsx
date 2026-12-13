@@ -49,7 +49,7 @@ const HeroSection = () => {
         </p>
 
         <div className="my-6 flex justify-center">
-          <div className="mx-auto aspect-square w-full max-w-[340px] sm:max-w-[460px]">
+          <div className="mx-auto w-full max-w-[440px] sm:max-w-[600px]">
             <img
               src={hero.mockupImage}
               alt={hero.mockupAlt}
