@@ -52,7 +52,7 @@ const PackageSection = () => {
             {packageSection.cardSubtitle}
           </p>
 
-          <div className="mx-auto aspect-square w-full max-w-[340px] sm:max-w-[380px]">
+          <div className="mx-auto w-full max-w-[560px]">
             <img
               src={packageSection.mockupImage}
               alt={packageSection.mockupAlt}

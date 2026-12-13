@@ -206,7 +206,7 @@ const PricingSection = ({ onSelectBasic }: PricingSectionProps) => {
                 {pricing.complete.subtitle}
               </p>
 
-              <div className="mx-auto aspect-square w-full max-w-[260px] sm:max-w-[290px]">
+              <div className="mx-auto w-full max-w-[360px]">
                 <img
                   src={pricing.complete.mockupImage}
                   alt={pricing.complete.mockupAlt}
