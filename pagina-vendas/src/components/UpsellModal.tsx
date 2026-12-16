@@ -124,12 +124,12 @@ const UpsellModal = ({ open, onClose, returnFocusTo }: UpsellModalProps) => {
           id="upsell-modal-title"
           className="mt-2 text-2xl font-black leading-[1.12] tracking-[-0.02em] text-[#152126] sm:text-[27px]"
         >
-          Por só <span className="text-[#B42318]">R$ 4,00 a mais</span>, leve{" "}
+          Por só <span className="text-[#B42318]">R$ 12,00 a mais</span>, leve{" "}
           <span className="underline decoration-[#F4B544] decoration-4 underline-offset-4">TUDO</span>.
         </h2>
 
         <p className="mt-3 text-sm leading-relaxed text-[#4B5B53] sm:text-[15px]">
-          Você estava prestes a levar só o manual. Por menos que um cafezinho a
+          Você estava prestes a levar só o manual. Por R$ 12,00 a
           mais, desbloqueie os <strong>4 bônus</strong> que protegem você{" "}
           <strong>antes, durante e depois</strong> da compra do carro.
         </p>
